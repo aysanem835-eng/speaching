@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Anthem | Kimigayo Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #ffcc00;
+            --red: #ff4d4d;
+            --bg: #050505;
+        }
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid var(--red);
+        }
+        .sun-disk {
+            width: 120px;
+            height: 120px;
+            background: var(--red);
+            border-radius: 50%;
+            box-shadow: 0 0 60px var(--red);
+            margin-bottom: 30px;
+            animation: glow 4s infinite alternate ease-in-out;
+        }
+        @keyframes glow {
+            from { transform: scale(1); filter: brightness(1); }
+            to { transform: scale(1.1); filter: brightness(1.3); box-shadow: 0 0 100px var(--red); }
+        }
+        h1 { font-family: 'Noto Serif JP', serif; font-size: 5.5rem; margin: 0; color: var(--gold); text-shadow: 0 0 30px rgba(255, 204, 0, 0.4); }
+        .subtitle { font-size: 1.2rem; letter-spacing: 8px; text-transform: uppercase; color: #fff; margin-top: 10px; opacity: 0.8; }
+
+        .player-btn {
+            margin-top: 40px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .player-btn:hover { background: var(--gold); color: black; box-shadow: 0 0 30px var(--gold); }
+
+        .container { max-width: 900px; padding: 100px 20px; text-align: center; }
+        
+        .lyrics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            background: rgba(255,255,255,0.03);
+            padding: 60px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .jp-vibe { font-family: 'Noto Serif JP', serif; font-size: 3rem; color: var(--gold); line-height: 1.6; }
+        .romaji-vibe { font-size: 1.4rem; color: #888; font-style: italic; letter-spacing: 1px; }
+        .english-vibe { font-size: 1.5rem; color: #fff; line-height: 1.8; border-top: 1px solid #333; padding-top: 30px; }
+
+        .history-section { margin-top: 80px; padding: 40px; border-left: 3px solid var(--red); text-align: left; }
+        .history-section h2 { color: var(--red); text-transform: uppercase; }
+        .history-section p { line-height: 1.8; color: #bbb; font-size: 1.1rem; }
+
+        footer { padding: 40px; opacity: 0.4; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="sun-disk"></div>
+        <h1>君が代</h1>
+        <div class="subtitle">KIMIGAYO</div>
+        <p style="max-width: 600px; margin-top: 20px; color: #ddd;">The National Anthem of Japan: A prayer for eternal peace and prosperity.</p>
+        
+        <button class="player-btn" onclick="toggleAnthem()">
+            <span id="icon">▶</span> <span id="text">Play Anthem</span>
+        </button>
+        <audio id="audio" src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Kimi_ga_Yo_instrumental.ogg"></audio>
+    </header>
+
+    <div class="container">
+        <div class="lyrics-grid">
+            <div class="jp-vibe">
+                君が代は <br>
+                千代に八千代に <br>
+                さざれ石の <br>
+                いわおとなりて <br>
+                こけのむすまで
+            </div>
+
+            <div class="romaji-vibe">
+                Kimi ga yo wa <br>
+                Chiyo ni yachiyo ni <br>
+                Sazare-ishi no <br>
+                Iwao to narite <br>
+                Koke no musu made
+            </div>
+
+            <div class="english-vibe">
+                May your reign <br>
+                Continue for a thousand, eight thousand generations, <br>
+                Until the pebbles <br>
+                Grow into mighty rocks <br>
+                And become covered with moss.
+            </div>
+        </div>
+
+        <section class="history-section">
+            <h2>About the Anthem</h2>
+            <p>
+                "Kimigayo" is one of the oldest national anthems in the world. Its lyrics are based on a 
+                Waka poem written in the Heian period (794–1185). The melody was later composed in 
+                1880, blending traditional Japanese court music with Western orchestral styles. It 
+                symbolizes the wish for the longevity of the nation and its people.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2026 Japan Mega Portal | Culture & Heritage Division
+    </footer>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const icon = document.getElementById('icon');
+        const text = document.getElementById('text');
+
+        function toggleAnthem() {
+            if (audio.paused) {
+                audio.play();
+                icon.innerText = "⏸";
+                text.innerText = "Stop Music";
+            } else {
+                audio.pause();
+                icon.innerText = "▶";
+                text.innerText = "Play Anthem";
+            }
+        }
+
+        audio.onended = () => {
+            icon.innerText = "▶";
+            text.innerText = "Play Anthem";
+        };
+    </script>
+</body>
+</html>

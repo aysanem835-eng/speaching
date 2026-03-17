@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyoto: The Heart of Tradition | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;700&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --zen-white: #f9f7f2;
+            --ink-black: #1a1a1b;
+            --shrine-red: #d32f2f;
+            --bamboo-green: #4caf50;
+            --gold: #d4af37;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--zen-white);
+            color: var(--ink-black);
+            font-family: 'Shippori Mincho', serif;
+            line-height: 1.8;
+        }
+
+        /* Hero Section */
+        .kyoto-hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 20px;
+        }
+
+        
+
+        /* Landmarks Grid */
+        .landmarks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 80px 5%;
+        }
+
+        .landmark-card {
+            background: white;
+            overflow: hidden;
+            border-bottom: 4px solid var(--shrine-red);
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .landmark-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .landmark-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: sepia(0.2);
+        }
+
+        .landmark-content {
+            padding: 30px;
+        }
+
+        .landmark-content h3 {
+            font-size: 1.8rem;
+            color: var(--shrine-red);
+            margin-bottom: 15px;
+        }
+
+        /* Audio Experience Section */
+        .audio-zen {
+            background: var(--ink-black);
+            color: white;
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .zen-circle {
+            width: 150px;
+            height: 150px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Back Button */
+        .back-nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 10px 25px;
+            background: var(--shrine-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .back-nav:hover { background: var(--ink-black); }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-nav">RETURN TO PORTAL</a>
+
+    <section class="kyoto-hero">
+        <div class="hero-title">
+            <p style="letter-spacing: 5px;">ANCIENT CAPITAL</p>
+            <h1>KYOTO</h1>
+            <p style="font-style: italic; margin-top: 20px;">"Where the spirit of Japan remains eternal."</p>
+        </div>
+    </section>
+
+    
+    <div class="landmarks-grid">
+        <div class="landmark-card">
+            <img src="https://images.unsplash.com/photo-1478338955110-38e55e5d3600?auto=format&fit=crop&q=80&w=800" alt="Fushimi Inari">
+            <div class="landmark-content">
+                <h3>Fushimi Inari Shrine</h3>
+                <p>Famous for its thousands of vermilion torii gates, which straddle a network of trails behind its main buildings.</p>
+            </div>
+        </div>
+
+        <div class="landmark-card">
+            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&q=80&w=800" alt="Kinkaku-ji">
+            <div class="landmark-content">
+                <h3>Kinkaku-ji (Golden Pavilion)</h3>
+                <p>A Zen temple in northern Kyoto whose top two floors are completely covered in gold leaf.</p>
+            </div>
+        </div>
+
+        <div class="landmark-card">
+            <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&q=80&w=800" alt="Arashiyama">
+            <div class="landmark-content">
+                <h3>Arashiyama Bamboo Grove</h3>
+                <p>One of the most photographed sights in the city, offering a walk through towering green stalks.</p>
+            </div>
+        </div>
+    </div>
+    <section class="kyoto-map-experience" style="background: #fff; padding: 100px 5%; text-align: center;">
+    <h2 style="font-family: 'Shippori Mincho', serif; font-size: 3rem; color: #d32f2f; margin-bottom: 20px;">
+        Interactive Spiritual Journey
+    </h2>
+    <p style="max-width: 700px; margin: 0 auto 50px; color: #555; font-size: 1.1rem;">
+        Kyoto is a city of 1,600 Buddhist temples and 400 Shinto shrines. Use our interactive 3D map to navigate through the historic Higashiyama district and beyond.
+    </p>
+
+    <div class="map-3d-frame" style="
+        width: 100%; 
+        height: 650px; 
+        border-radius: 20px; 
+        overflow: hidden; 
+        box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
+        border: 2px solid #d4af37;
+        position: relative;">
+        
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3268.455242784735!2d135.78018247656627!3d34.99485616738986!2m3!1f0!2f39.42!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x600108d385dcfb95%3A0x6aa3514d4434f31!2sKiyomizu-dera!5e1!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <div style="
+            position: absolute; 
+            bottom: 20px; 
+            left: 20px; 
+            background: rgba(211, 47, 47, 0.9); 
+            color: white; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            font-size: 0.8rem;
+            letter-spacing: 1px;">
+            LIVE 3D RENDER: HIGASHIYAMA DISTRICT
+        </div>
+    </div>
+</section>
+
+    <section class="audio-zen">
+        <div class="zen-circle">
+            <span style="color: var(--gold); font-weight: bold;">ZEN</span>
+        </div>
+        <h2>Atmospheric Sounds</h2>
+        <p style="color: #888; margin-top: 10px;">Experience the sound of temple bells and flowing rivers (8D Spatial Audio Recommended).</p>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; border-top: 1px solid #ddd;">
+        <p>© 2026 Kyoto Tourism Bureau - Part of JapanGov Portal</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+:root {
+    --cyber-pink: #ff00ff;
+    --cyber-blue: #00ffff;
+    --bg-black: #0a0a0a;
+    --card-bg: #151515;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+.database-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to bottom, #1a0033, var(--bg-black));
+}
+
+.neon-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4.5rem;
+    color: var(--cyber-blue);
+    text-shadow: 0 0 20px var(--cyber-blue);
+}
+
+.search-container {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+#animeSearch {
+    width: 60%;
+    padding: 15px 30px;
+    border-radius: 50px;
+    background: #222;
+    border: 2px solid var(--cyber-pink);
+    color: white;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+/* Grid for 100+ Cards */
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 0 50px 100px;
+}
+
+.anime-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.5s;
+    border: 1px solid #222;
+    cursor: pointer;
+}
+
+.anime-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--cyber-pink);
+    box-shadow: 0 10px 40px rgba(255, 0, 255, 0.2);
+}
+
+.image-box {
+    position: relative;
+    height: 380px;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.play-btn {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+    color: var(--cyber-blue);
+    font-weight: bold;
+}
+
+.anime-card:hover .play-btn {
+    opacity: 1;
+}
+
+.anime-info {
+    padding: 20px;
+}
+
+.anime-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-blue);
+    margin-bottom: 15px;
+}
+
+.anime-meta p {
+    font-size: 0.85rem;
+    margin: 5px 0;
+    color: #999;
+}
+
+.anime-meta span {
+    color: var(--cyber-pink);
+    font-weight: bold;
+}
+
+/* Modal Styling */
+.video-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    width: 80%;
+    max-width: 1000px;
+    position: relative;
+}
+
+#videoIframe {
+    width: 100%;
+    height: 550px;
+    border: 3px solid var(--cyber-blue);
+}
+
+.close-modal {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}

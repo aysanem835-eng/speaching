@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japanese Aesthetic Gallery | Tradition & Modernity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cherry-blossom: #ffb7c5;
+            --tokyo-night: #1a1a2e;
+            --accent-gold: #e6be8a;
+            --neon-pink: #ff00ff;
+            --cyber-blue: #00f2ff;
+            --bg: #050505;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        header {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), var(--bg)),
+                        url('https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid var(--cherry-blossom);
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 15px;
+            color: var(--cherry-blossom);
+            text-shadow: 0 0 20px rgba(255, 183, 197, 0.7);
+        }
+
+        /* Galereya sarlavhalari */
+        .section-title {
+            text-align: center;
+            padding: 60px 0 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .section-title.modern {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2.5rem;
+            color: var(--cyber-blue);
+            font-style: normal;
+            letter-spacing: 5px;
+        }
+
+        /* Galereya Grid */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 0 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .gallery-item:hover {
+            z-index: 10;
+            transform: scale(1.08) translateY(-15px);
+            box-shadow: 0 20px 60px rgba(255, 183, 197, 0.4);
+        }
+
+        .gallery-item.modern:hover {
+            box-shadow: 0 20px 60px rgba(0, 242, 255, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.8s;
+            filter: grayscale(0.2);
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(0.5) saturate(1.3) grayscale(0);
+            transform: scale(1.1);
+        }
+
+        .item-info {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+            transition: 0.6s;
+            box-sizing: border-box;
+        }
+
+        .gallery-item:hover .item-info {
+            bottom: 0;
+        }
+
+        .item-info h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+
+        .traditional .item-info h2 { color: var(--accent-gold); }
+        .modern .item-info h2 { color: var(--cyber-blue); }
+
+        .item-info p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ddd;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px;
+            margin-top: 100px;
+            border-top: 1px solid #222;
+            opacity: 0.4;
+            font-family: 'Syncopate';
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+
+    </style>
+    <link href="" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>BEAUTY ARCHIVE</h1>
+        <p style="letter-spacing: 8px; color: #aaa;">VISUAL EVOLUTION OF JAPANESE AESTHETICS</p>
+    </header>
+
+    <div class="section-title">Classic Elegance</div>
+    
+    <div class="gallery-container traditional">
+        <div class="gallery-item">
+            <img src="fdjdjdjdjdjdjdjdjdjdjdjdjdjdjdjdj.jpg" alt="Traditional Kimono">
+            <div class="item-info">
+                <h2>Traditional Kimono</h2>
+                <p>Klassik ipak kimono va "Obi" kamari. Nafislik va asriy an'analar timsoli.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="cloting.jpg" alt="Nihongami Hairstyle">
+            <div class="item-info">
+                <h2>Nihongami Style</h2>
+                <p>"Nihongami" - murakkab tarixiy soch turmagi, "Kanzashi" bezaklari bilan bezatilgan.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="makeup.jpg" alt="Geisha Makeup">
+            <div class="item-info">
+                <h2>Oshirui Makeup</h2>
+                <p>Klassik "Oshirui" (oq kukun) pardozi va qizil lab bo'yog'i. Sirlilik va soflik.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title modern">Cyber Harajuku</div>
+
+    <div class="gallery-container modern">
+        <div class="gallery-item modern">
+            <img src="new clothing.jpg" alt="Harajuku Streetwear">
+            <div class="item-info">
+                <h2>Harajuku Fashion</h2>
+                <p>Yorqin ranglar, qatlamli kiyimlar va erkin o'zini namoyon qilish san'ati.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item modern">
+            <img src="urban.jpg" alt="Tokyo Minimalist">
+            <div class="item-info">
+                <h2>Urban Modern</h2>
+                <p>Zamonaviy Tokioning "Ginza" uslubi: professional, qulay va qimmatbaho.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item modern">
+            <img src="techhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh.jpg" alt="Cyberpunk Aesthetic">
+            <div class="item-info">
+                <h2>Futuristic Tech</h2>
+                <p>Neon chiroqlar, texnologik kiyimlar va kelajak Tokiosi atmosferasi.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Japangov Mega Portal | Aesthetic Division
+    </footer>
+
+    <script>
+        // Sichqoncha harakatlanganda rasmlarga 3D tilt effekt berish
+        document.addEventListener('mousemove', (e) => {
+            const items = document.querySelectorAll('.gallery-item');
+            const x = (window.innerWidth / 2 - e.pageX) / 40;
+            const y = (window.innerHeight / 2 - e.pageY) / 40;
+            
+            items.forEach(item => {
+                item.style.transform = `rotateY(${x}deg) rotateX(${y}deg) scale(1)`;
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economy of Japan | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --black: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--black);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Hero Header */
+        .economy-hero {
+            height: 70vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .economy-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            margin: 0;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Stats Grid */
+        .stats-container {
+            max-width: 1200px;
+            margin: -60px auto 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin: 0;
+        }
+
+        .stat-card p {
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* Information Sections */
+        .info-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .info-text h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .info-text p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .info-image {
+            width: 100%;
+            height: 400px;
+            background: #1a1a1a;
+            border: 1px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .info-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: 0.5s;
+        }
+
+        .info-image img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Trade List */
+        .trade-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-left: 5px solid var(--gold);
+            margin-top: 50px;
+        }
+
+        .trade-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #444;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="economy-hero">
+        <h1>Global Powerhouse</h1>
+        <p style="color: #888; letter-spacing: 5px;">JAPANESE ECONOMIC DATA & TRADE</p>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h2>$4.2T</h2>
+            <p>Annual GDP</p>
+        </div>
+        <div class="stat-card">
+            <h2>0.1%</h2>
+            <p>Interest Rate</p>
+        </div>
+        <div class="stat-card">
+            <h2>¥150.4</h2>
+            <p>USD/JPY Exchange</p>
+        </div>
+        <div class="stat-card">
+            <h2>#1</h2>
+            <p>Tech Innovation</p>
+        </div>
+    </div>
+
+    <main class="info-section">
+        <div class="info-text">
+            <h3>Industrial Strength</h3>
+            <p>Yaponiya dunyodagi eng ilg'or texnologik iqtisodiyotlardan biri hisoblanadi. Robototexnika, avtomobilsozlik va elektronika sohalarida jahon yetakchisi.</p>
+            <div class="trade-box">
+                <h4 style="color: var(--gold);">Asosiy Eksport Turlari:</h4>
+                <div class="trade-item"><span>Avtomobillar</span><span>22%</span></div>
+                <div class="trade-item"><span>Yarim o'tkazgichlar</span><span>15%</span></div>
+                <div class="trade-item"><span>Temir va Po'lat</span><span>8%</span></div>
+                <div class="trade-item"><span>Kimyoviy moddalar</span><span>7%</span></div>
+            </div>
+        </div>
+        <div class="info-image">
+            <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Economy">
+        </div>
+    </main>
+
+    <footer style="background: #000;">
+        &copy; 2026 JapanGov Economic Department. Official Financial Resource.
+    </footer>
+
+</body>
+</html>

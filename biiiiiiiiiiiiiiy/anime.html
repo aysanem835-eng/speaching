@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Anime Portal | 50 Legends</title>
+    <style>
+        :root { --neon: #00f2ff; --pink: #ff00ff; --bg: #050505; }
+        body { background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+        
+        header { 
+            text-align: center; padding: 100px 20px; 
+            background: linear-gradient(rgba(0,0,0,0.8), var(--bg)), url('https://images.alphacoders.com/605/605592.png');
+            background-size: cover; background-position: center; border-bottom: 3px solid var(--neon);
+        }
+        h1 { font-size: 4.5rem; color: var(--neon); text-shadow: 0 0 20px var(--neon), 0 0 40px var(--pink); margin: 0; }
+        
+        .search-area { text-align: center; margin: 40px 0; }
+        #search { 
+            width: 60%; padding: 18px 30px; border-radius: 40px; border: 2px solid var(--pink); 
+            background: #111; color: white; outline: none; font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3); transition: 0.3s;
+        }
+        #search:focus { box-shadow: 0 0 30px var(--neon); border-color: var(--neon); }
+
+        .anime-grid { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; padding: 40px; 
+        }
+
+        .card { 
+            background: #121212; border-radius: 20px; overflow: hidden; 
+            border: 1px solid #333; transition: 0.5s; cursor: pointer; position: relative;
+        }
+        .card:hover { transform: scale(1.05) rotate(1deg); border-color: var(--pink); box-shadow: 0 0 40px rgba(255,0,255,0.4); }
+        .card img { width: 100%; height: 400px; object-fit: cover; filter: grayscale(20%); transition: 0.5s; }
+        .card:hover img { filter: grayscale(0%); }
+        
+        .info { padding: 20px; background: linear-gradient(to top, #000, transparent); }
+        .info h3 { color: var(--neon); margin: 0 0 10px 0; font-size: 1.4rem; text-shadow: 0 0 10px rgba(0,242,255,0.5); }
+        .info p { font-size: 0.9rem; color: #ccc; margin: 5px 0; }
+        .info span { color: var(--pink); font-weight: bold; }
+
+        /* Video Modal */
+        .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.98); z-index:9999; justify-content:center; align-items:center; }
+        .modal-box { width: 90%; max-width: 1000px; position: relative; border: 2px solid var(--neon); box-shadow: 0 0 50px var(--neon); border-radius: 15px; overflow: hidden; }
+        .close { position: absolute; top: -60px; right: 0; font-size: 50px; color: white; cursor: pointer; transition: 0.3s; }
+        .close:hover { color: var(--pink); transform: rotate(90deg); }
+        iframe { width: 100%; height: 550px; display: block; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ANIME 50 ELITE</h1>
+        <p>Internetdagi eng to'liq va vaxshiy anime portali</p>
+    </header>
+
+    <div class="search-area">
+        <input type="text" id="search" placeholder="Qidirish: Naruto, Solo Leveling, One Piece..." onkeyup="filter()">
+    </div>
+
+    <div class="anime-grid" id="grid"></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-box">
+            <span class="close" onclick="cls()">&times;</span>
+            <iframe id="frame" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        const animeData = [
+            { n: "Naruto Shippuden", g: "Action, Ninja", h: "Naruto Uzumaki", s: "21", v: "QczGoNoaOfk", i: "https://m.media-amazon.com/images/M/MV5BNTk3MDA1ZjAtNTRhYS00YzNiLTgwOGEtYWRmYTQ3NjA0NTAwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+            { n: "One Piece", g: "Adventure, Pirate", h: "Luffy", s: "20+", v: "S2pEviO0Svo", i: "https://m.media-amazon.com/images/M/MV5BMTNjNGU4NTUtYmVjMy00YjRiLTkxMWUtNzZkMDNiYjZhNmViXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+            { n: "Attack on Titan", g: "Dark Fantasy", h: "Eren Yeager", s: "4", v: "MGRm4IzK1SQ", i: "https://m.media-amazon.com/images/M/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc@._V1_QL75_UY281_CR5,0,190,281_.jpg "},
+            { n: "Death Note", g: "Thriller, Mystery", h: "Light Yagami", s: "1", v: "NlJZ-YgAt-c", i: "https://m.media-amazon.com/images/M/MV5BYTgyZDhmMTEtZDFhNi00MTc4LTg3NjUtYWJlNGE5Mzk2NzMxXkEyXkFqcGc@._V1_.jpg" },
+            { n: "Demon Slayer", g: "Action, Supernatural", h: "Tanjiro", s: "4", v: "VQGCKyvzIM4", i: "https://m.media-amazon.com/images/I/815Hq6BC0hL._AC_UF1000,1000_QL80_.jpg" },
+            { n: "Jujutsu Kaisen", g: "Action, Fantasy", h: "Yuji Itadori", s: "2", v: "pkKu7xclVvM", i: "https://m.media-amazon.com/images/I/81OYRZEQG7L._AC_UF1000,1000_QL80_.jpg" },
+            { n: "Solo Leveling", g: "Action, Fantasy", h: "Sung Jin-woo", s: "1", v: "u_pREeT_68o", i: "https://m.media-amazon.com/images/M/MV5BMzNiODA5NjYtYWExZS00OTc4LTg3N2ItYWYwYTUyYmM5MWViXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+            { n: "Fullmetal Alchemist", g: "Adventure, Alchamy", h: "Edward Elric", s: "1", v: "BCTqc0F0rS0", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSl2nI_Vw_15XyW1ODbJDeWQ6fV9OwwKyyAA&s" },
+            { n: "Hunter x Hunter", g: "Adventure", h: "Gon Freecss", s: "6", v: "d6kBeJjTGnY", i: "https://m.media-amazon.com/images/M/MV5BMDYyZDEzNzktNDVhNS00MjJiLWJlZjgtY2IzZDY0OTNjMDU3XkEyXkFqcGc@._V1_.jpg" },
+            { n: "Bleach: Thousand-Year Blood War", g: "Action", h: "Ichigo Kurosaki", s: "2", v: "e8Yf-nZ3oCc", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkcn0zA5o67VLGh_9ZdNI5qf880A8g4N6Rlw&s" },
+            { n: "My Hero Academia", g: "Superpower", h: "Deku", s: "7", v: "EPVf-vAtvO0", i: "https://upload.wikimedia.org/wikipedia/en/8/8c/Vinland_Saga_key_visual.png" },
+            { n: "Vinland Saga", g: "Seinen, Viking", h: "Thorfinn", s: "2", v: "f8LpXv_XN_8", i: "vinland shaja.jpg" },
+            { n: "One Punch Man", g: "Comedy, Action", h: "Saitama", s: "2", v: "at67fSNoOaY", i: "one punchman.jpg" },
+            { n: "Tokyo Ghoul", g: "Horror, Drama", h: "Kaneki Ken", s: "4", v: "vGuQeQsoFGQ", i: "fate zero.jpg" },
+            { n: "Black Clover", g: "Magic, Shonen", h: "Asta", s: "4", v: "vU9_H9rI86k", i: "slam dunk.jpg" },
+            { n: "Dragon Ball Super", g: "Martial Arts", h: "Goku", s: "5", v: "tS_NfV_BAnk", i: "https://m.media-amazon.com/images/M/MV5BN2NhYzU2NDEtYzI1NS00MjgzLThjZGUtOTYxNGJkZjZmNDdjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+            { n: "Sword Art Online", g: "Game, Romance", h: "Kirito", s: "4", v: "6jhXvXoYVkk", i: "stains.jpg" },
+            { n: "Blue Lock", g: "Sports, Soccer", h: "Isagi Yoichi", s: "1", v: "M89_M_6A44E", i: "https://i5.walmartimages.com/seo/Blue-Lock-1-Paperback-9781646516544_bb45866b-f53f-4ed3-82fc-a7eecaea13b4.b63e6e897ab6028f1c34eeb96f01ce5c.jpeg" },
+            { n: "Haikyuu!!", g: "Sports, Volleyball", h: "Hinata Shoyo", s: "4", v: "L_M7Z_2M8_s", i:  "haikyu.jpg" },
+            { n: "Dr. Stone", g: "Sci-Fi, Adventure", h: "Senku Ishigami", s: "3", v: "f8LpXv_XN_8", i: "dr stone.jpg" },
+            { n: "Code Geass", g: "Mecha, Strategy", h: "Lelouch", s: "2", v: "v-AGjxV_U9Y", i: "pluto.jpg" },
+            { n: "Fire Force", g: "Action, Fantasy", h: "Shinra", s: "2", v: "abc12345", i: "fire force.jpg" },
+            { n: "Mob Psycho 100", g: "Supernatural", h: "Mob", s: "3", v: "123456", i: "mob psycho.jpg" },
+            { n: "Spy x Family", g: "Comedy, Spy", h: "Loid Forger", s: "2", v: "abc", i: "spy x family.jpg" },
+            { n: "Chainsaw Man", g: "Action, Dark", h: "Denji", s: "1", v: "v4yLeN1-S3I", i: "chainsaw man.jpg" },
+            { n: "Cowboy Bebop", g: "Sci-Fi, Western", h: "Spike Spiegel", s: "1", v: "u_pREeT_68o", i: "cowboy bebop.jpg" },
+            { n: "Berserk", g: "Dark Fantasy", h: "Guts", s: "1", v: "123", i: "berserk.jpg" },
+            { n: "Steins;Gate", g: "Sci-Fi, Thriller", h: "Okabe Rintarou", s: "2", v: "27685", i: "stains.jpg" },
+            { n: "Neon Genesis Evangelion", g: "Mecha, Psych", h: "Shinji", s: "1", v: "123", i: "neon.jpg" },
+            { n: "Fate/Zero", g: "Fantasy, Action", h: "Kiritsugu", s: "2", v: "123", i: "fate zero.jpg" },
+            { n: "Classroom of the Elite", g: "Psychological", h: "Ayanokouji", s: "3", v: "123", i: "classroom.jpg" },
+            { n: "Hell's Paradise", g: "Action, Fantasy", h: "Gabimaru", s: "1", v: "123", i: "hells.jpg" },
+            { n: "Akame ga Kill!", g: "Action, Drama", h: "Tatsumi", s: "1", v: "123", i: "akame ga.jpg" },
+            { n: "Seven Deadly Sins", g: "Adventure", h: "Meliodas", s: "5", v: "123", i: "seven deadly.jpg" },
+            { n: "Shield Hero", g: "Isekai", h: "Naofumi", s: "3", v: "123", i: "sheild hero.jpg" },
+            { n: "Re:Zero", g: "Isekai, Thriller", h: "Subaru", s: "2", v: "123", i: "rezero.jpg" },
+            { n: "Slam Dunk", g: "Sports", h: "Sakuragi", s: "1", v: "123", i: "slam dunk.jpg" },
+            { n: "Baki Hanma", g: "Martial Arts", h: "Baki", s: "4", v: "123", i: "hellsing.jpg" },
+            { n: "Hellsing Ultimate", g: "Action, Vamp", h: "Alucard", s: "1", v: "123", i: "hellsing.jpg" },
+            { n: "Your Name", g: "Romance, Drama", h: "Taki & Mitsuha", s: "Movie", v: "x6-fS_YOn_s", i: "your name.jpg" },
+            { n: "Oshi No Ko", g: "Music, Drama", h: "Aqua & Ruby", s: "2", v: "123", i: "oshi koko.jpg" },
+            { n: "Frieren", g: "Fantasy", h: "Frieren", s: "1", v: "123", i: "frieren.jpg" },
+            { n: "Mashle", g: "Magic, Comedy", h: "Mash", s: "2", v: "123", i: "mashle.jpg" },
+            { n: "Kaiju No. 8", g: "Action, Monster", h: "Kafka Hibino", s: "1", v: "123", i: "kaiju no.jpg" },
+            { n: "Dandadan", g: "Comedy, Sci-Fi", h: "Momo & Okarun", s: "1", v: "123", i: "dandadan.jpg" },
+            { n: "Blue Exorcist", g: "Fantasy", h: "Rin Okumura", s: "3", v: "123", i: "blue.jpg" },
+            { n: "Pluto", g: "Sci-Fi, Mystery", h: "Gesicht", s: "1", v: "123", i: "pluto.jpg" },
+            { n: "Gintama", g: "Comedy, Samurai", h: "Gintoki", s: "10", v: "123", i: "gintama.jpg" },
+            { n: "Kuroko's Basketball", g: "Sports", h: "Kuroko", s: "3", v: "123", i: "kurokos basketball.jpg" },
+            { n: "JoJo's Bizarre Adventure", g: "Action, Super", h: "JoJo", s: "6", v: "123", i: "jojo.jpg" }
+        ];
+
+        const grid = document.getElementById('grid');
+
+        function renderAnime(data) {
+            grid.innerHTML = '';
+            data.forEach(a => {
+                grid.innerHTML += `
+                <div class="card" onclick="play('https://www.youtube.com/embed/${a.v}')">
+                    <img src="${a.i}" alt="${a.n}">
+                    <div class="info">
+                        <h3>${a.n}</h3>
+                        <p><span>Janr:</span> ${a.g}</p>
+                        <p><span>Qahramon:</span> ${a.h}</p>
+                        <p><span>Fasllar:</span> ${a.s}</p>
+                    </div>
+                </div>`;
+            });
+        }
+
+        renderAnime(animeData);
+
+        function play(url) {
+            document.getElementById('frame').src = url;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        function cls() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('frame').src = '';
+        }
+        function filter() {
+            let val = document.getElementById('search').value.toLowerCase();
+            let filtered = animeData.filter(a => a.n.toLowerCase().includes(val));
+            renderAnime(filtered);
+        }
+    </script>
+</body>
+</html>

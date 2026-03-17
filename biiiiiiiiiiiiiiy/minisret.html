@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Minister | JapanGov Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jp-blue: #002d5e;
+            --jp-red: #bc002d;
+            --white: #ffffff;
+            --gray: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--gray);
+            color: #333;
+        }
+
+        /* Top Bar */
+        .top-nav {
+            background: var(--jp-blue);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--jp-red);
+        }
+
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .pm-hero {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .pm-image-side {
+            flex: 1;
+            min-width: 400px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Shigeru_Ishiba_20241001.jpg/800px-Shigeru_Ishiba_20241001.jpg') center/cover no-repeat;
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+        
+        .pm-image-side:hover {
+            filter: grayscale(0%);
+        }
+
+        .pm-content-side {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .pm-label {
+            color: var(--jp-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            color: var(--jp-blue);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .pm-desc {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Info Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 50px 5%;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-bottom: 5px solid var(--jp-blue);
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: var(--jp-blue);
+            color: white;
+        }
+
+        .stat-card h3 {
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        /* Footer Action */
+        .footer-action {
+            text-align: center;
+            padding: 60px;
+            background: var(--jp-blue);
+            color: white;
+        }
+
+        .btn-back {
+            padding: 15px 40px;
+            background: var(--jp-red);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: white;
+            color: var(--jp-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <span>KANTEI - Official Residence</span>
+        <a href="index.html">Main Portal</a>
+    </div>
+
+    <section class="pm-hero">
+        <div class="pm-image-side"></div>
+        <div class="pm-content-side">
+            <div class="pm-label">Head of Government</div>
+            <h1>Prime Minister <br> Shigeru Ishiba</h1>
+            <p class="pm-desc">
+                The Prime Minister is the chief executive of the national Cabinet and the commander-in-chief of the Japan Self-Defense Forces. He represents the nation on the global stage.
+            </p>
+            <div>
+                <a href="#details" class="btn-back" style="background: var(--jp-blue);">Read Biography</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-grid" id="details">
+        <div class="stat-card">
+            <h3>Role & Power</h3>
+            <p>Designated by the National Diet and appointed by the Emperor. Leads the executive branch of government.</p>
+        </div>
+        <div class="stat-card">
+            <h3>Cabinet</h3>
+            <p>Appoints and dismisses Ministers of State. Presides over Cabinet meetings at the Kantei.</p>
+        </div>
+        <div class="stat-card">
+            <h3>Diplomacy</h3>
+            <p>Coordinates Japan's foreign policy and represents the country in international summits like G7.</p>
+        </div>
+    </div>
+
+    <div class="footer-action">
+        <h2>Want to explore more?</h2>
+        <p style="margin-bottom: 30px;">Return to the main portal for Culture and Tourism information.</p>
+        <a href="index.html" class="btn-back">Return to Home</a>
+    </div>
+
+</body>
+</html>

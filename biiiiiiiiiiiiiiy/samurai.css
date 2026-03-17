@@ -1,0 +1,140 @@
+:root {
+    --gold: #c5a059;
+    --dark: #050505;
+    --red: #8b0000;
+}
+
+body {
+    background-color: var(--dark);
+    color: #f1f1f1;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* Hero Section with Animation */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.3) grayscale(0.2);
+    transform: scale(1.1);
+    animation: zoom 20s infinite alternate;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 6rem;
+    letter-spacing: 15px;
+    margin: 0;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(197, 160, 89, 0.5);
+}
+
+/* Content Area */
+.content-wrapper {
+    padding: 100px 10%;
+}
+
+.story-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.story-section h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 2.5rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    margin-top: 50px;
+}
+
+.video-box {
+    margin: 50px 0;
+    border: 5px solid var(--gold);
+    box-shadow: 0 0 50px rgba(197, 160, 89, 0.2);
+}
+
+/* Professional Mega Grid */
+.mega-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.card {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.card:hover img {
+    transform: scale(1.15) rotate(2deg);
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+/* Back Button */
+.back-home {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--gold);
+    color: black;
+    padding: 15px 40px;
+    text-decoration: none;
+    font-weight: bold;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    background: white;
+    transform: scale(1.1);
+}

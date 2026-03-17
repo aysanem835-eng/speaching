@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Portal | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --black: #080808;
+            --dark-card: #121212;
+            --accent-blue: #004e92;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--black);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Business Hero */
+        .business-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .business-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* Investment Sectors */
+        .section-padding {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-business {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .biz-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .biz-card:hover {
+            border-color: var(--gold);
+            background: #181818;
+            transform: translateY(-5px);
+        }
+
+        .biz-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .biz-card ul {
+            list-style: none;
+            padding: 0;
+            color: #ccc;
+        }
+
+        .biz-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        .biz-card ul li::before {
+            content: "→ ";
+            color: var(--gold);
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* Why Japan Section */
+        .why-japan {
+            background: #000;
+            text-align: center;
+            padding: 100px 5%;
+        }
+
+        .why-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .why-item h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="business-hero">
+        <h1>Global Hub</h1>
+        <p style="color: #aaa; letter-spacing: 3px;">INVESTMENT & CORPORATE OPPORTUNITIES</p>
+    </section>
+
+    <main class="section-padding">
+        <h2 style="text-align: center; font-family: 'Cinzel'; color: var(--gold); font-size: 2.5rem;">Strategic Sectors</h2>
+        
+        <div class="grid-business">
+            <div class="biz-card">
+                <h3>Innovation & Startups</h3>
+                <ul>
+                    <li>J-Startup Program</li>
+                    <li>Tech Grants & Funding</li>
+                    <li>R&D Tax Incentives</li>
+                </ul>
+                <a href="#" class="cta-button">Explore Support</a>
+            </div>
+
+            <div class="biz-card">
+                <h3>Global Trade</h3>
+                <ul>
+                    <li>Export Regulations</li>
+                    <li>Customs Clearances</li>
+                    <li>EPA/FTA Agreements</li>
+                </ul>
+                <a href="#" class="cta-button">Trade Portal</a>
+            </div>
+
+            <div class="biz-card">
+                <h3>Real Estate & Infrastructure</h3>
+                <ul>
+                    <li>Commercial Property</li>
+                    <li>Smart City Projects</li>
+                    <li>Logistics Networks</li>
+                </ul>
+                <a href="#" class="cta-button">View Listings</a>
+            </div>
+        </div>
+    </main>
+
+    <section class="why-japan">
+        <h2 style="font-family: 'Cinzel'; color: var(--gold);">Why Invest in Japan?</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <h4>Political Stability</h4>
+                <p style="color: #888;">Dunyoning eng xavfsiz va barqaror siyosiy tizimlaridan biri.</p>
+            </div>
+            <div class="why-item">
+                <h4>IP Protection</h4>
+                <p style="color: #888;">Intellektual mulkni himoya qilish bo'yicha qat'iy qonunlar.</p>
+            </div>
+            <div class="why-item">
+                <h4>Advanced Logistics</h4>
+                <p style="color: #888;">Dunyo bo'ylab eng samarali transport tarmoqlari.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 JapanGov Ministry of Economy, Trade and Industry.
+    </footer>
+
+</body>
+</html>

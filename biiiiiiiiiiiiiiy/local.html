@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community | Japan Real Life</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --local-blue: #2a52be;
+            --market-orange: #ff8c00;
+            --bg: #fafafa;
+            --text: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Hero: The Neighborhood Vibe */
+        header {
+            height: 50vh;
+            background: linear-gradient(rgba(42, 82, 190, 0.2), rgba(250, 250, 250, 1)), 
+                        url('https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 4rem;
+            color: var(--local-blue);
+            margin: 0;
+        }
+
+        .community-grid {
+            column-count: 3;
+            column-gap: 20px;
+            padding: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* The Card Design */
+        .post-card {
+            background: #fff;
+            margin-bottom: 20px;
+            break-inside: avoid;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .post-card:hover {
+            z-index: 100;
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--local-blue);
+        }
+
+        .post-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--local-blue);
+            border: 1px solid var(--local-blue);
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        h2 { font-size: 1.2rem; margin: 10px 0; }
+        p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+        .location-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        /* Floating Join Button */
+        .join-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--local-blue);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(42, 82, 190, 0.4);
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        .join-btn:hover { transform: translateY(-5px); background: #1a3a8e; }
+
+        @media (max-width: 900px) { .community-grid { column-count: 2; } }
+        @media (max-width: 600px) { .community-grid { column-count: 1; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Local Pulse</h1>
+        <p>Real stories from the streets of Japan.</p>
+    </header>
+
+    <div class="community-grid">
+        <div class="post-card">
+            <img src="https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?auto=format&fit=crop&w=600&q=80" alt="Izakaya">
+            <div class="post-content">
+                <span class="tag">Night Life</span>
+                <h2>Hidden Alley Izakaya</h2>
+                <p>Uncle Sato's tavern has no sign, but it has the best Yakitori in Shinjuku. Only 10 seats, strictly locals only.</p>
+                <div class="location-tag">📍 Omoide Yokocho</div>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <div class="post-content">
+                <span class="tag" style="color: var(--market-orange); border-color: var(--market-orange);">Morning Market</span>
+                <h2>Fish Market Treasures</h2>
+                <p>Every Sunday, the fishermen bring the morning catch. Come before 5 AM to see the tuna auction in action.</p>
+                <div class="location-tag">📍 Kanazawa Port</div>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://images.unsplash.com/photo-1570116523662-f2ba1af8fb02?auto=format&fit=crop&w=600&q=80" alt="Neighborhood">
+            <div class="post-content">
+                <span class="tag">Lifestyle</span>
+                <h2>The Art of Public Bathing</h2>
+                <p>The local Sento is the heart of the community. It's where neighbors discuss local news while soaking in hot springs.</p>
+                <div class="location-tag">📍 Sumida District</div>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd458ad20?auto=format&fit=crop&w=600&q=80" alt="Matsuri">
+            <div class="post-content">
+                <span class="tag">Festival</span>
+                <h2>Neighborly Matsuri</h2>
+                <p>This weekend we are carrying the Mikoshi (portable shrine). Everyone is invited to help—even tourists!</p>
+                <div class="location-tag">📍 Kyoto Gion Area</div>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <div class="post-content">
+                <span class="tag">Volunteer</span>
+                <h2>Community Cleanup</h2>
+                <p>Join us this Saturday for our monthly park cleaning. Tea and snacks provided by the neighborhood association.</p>
+                <div class="location-tag">📍 Setagaya Park</div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="join-btn">Connect with Locals</a>
+
+    <footer style="padding: 100px; text-align: center; color: #ccc; font-size: 0.8rem;">
+        &copy; 2026 Japan Mega Portal | Local Connections v1.4
+    </footer>
+
+</body>
+</html>

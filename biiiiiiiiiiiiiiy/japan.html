@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Whole High Level Woodpecker</title>
+    <meta property="og:title" content="Whole High Level Woodpecker" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <style data-tag="reset-style-sheet">
+      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}pre {  white-space: normal;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+    </style>
+    <style data-tag="default-style-sheet">
+      html {
+        font-family: "Noto Serif";
+        font-size: 1rem;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: undefined;
+        text-transform: undefined;
+        letter-spacing: 0.02em;
+        line-height: 1.6;
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+
+        fill: var(--color-on-surface);
+      }
+    </style>
+    <audio id="bgMusic" loop>
+    <source src="moodmode-sakura-meditate-beat-138298.mp3" type="audio/mpeg">
+</audio>
+<div id="japan-clock" style="font-family: 'Cinzel', serif; color: #d4af37; font-size: 24px; font-weight: bold;">
+    Tokyo: <span id="time">00:00:00</span>
+</div>
+
+<script>
+    function updateJapanTime() {
+        const options = {
+            timeZone: 'Asia/Tokyo',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        };
+        
+        const formatter = new Intl.DateTimeFormat('en-GB', options);
+        document.getElementById('time').textContent = formatter.format(new Date());
+    }
+
+    // Har soniyada yangilash
+    setInterval(updateJapanTime, 1000);
+    updateJapanTime(); // Sahifa yuklanganda darhol ishga tushirish
+</script>
+
+<div id="musicControl" onclick="toggleMusic()">
+    <span id="musicIcon">🔇</span>
+    <span id="musicText">Play Music</span>
+</div>
+<script src="script.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/animate.css@4.1.1/animate.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css"
+    />
+  </head>
+  <body>
+    <link rel="stylesheet" href="./style.css" />
+    <div>
+      <link href="./index.css" rel="stylesheet" />
+      
+
+
+      <div class="home-container1">
+        <nav class="navigation-wrapper">
+  <div class="navigation-container">
+    <a href="gov.html" class="navigation-logo-link">
+      <div class="navigation-logo">
+        <span class="navigation-logo-text">JapanGov</span>
+      </div>
+    </a>
+
+    <div class="navigation-desktop-menu">
+      
+      <div class="navigation-item">
+        <div class="navigation-link"><span>Culture</span></div>
+        <div class="navigation-mega-panel">
+          <div class="navigation-mega-grid">
+            <div class="navigation-mega-column">
+              <a href="ifhdfbn.html"><div class="navigation-mega-link"><span>Samurai Heritage</span></div></a>
+              <a href="anthem.html"><div class="navigation-mega-link"><span>National Anthem</span></div></a>
+              <a href="anime.html"><div class="navigation-mega-link"><span>Anime Universe</span></div></a>
+              <a href="ggg.html"><div class="navigation-mega-link"><span>Trending Toys</span></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation-item">
+        <div class="navigation-link"><span>Lifestyle</span></div>
+        <div class="navigation-mega-panel">
+          <div class="navigation-mega-grid">
+            <div class="navigation-mega-column">
+              <a href="girls.html"><div class="navigation-mega-link"><span>Girls of Japan</span></div></a>
+              <a href="cuisine.html"><div class="navigation-mega-link"><span>Cuisine Guide</span></div></a>
+              <a href="hq.html"><div class="navigation-mega-link"><span>Music Scene</span></div></a>
+              <a href="kdrama.html"><div class="navigation-mega-link"><span>K-Drama Selection</span></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation-item">
+        <div class="navigation-link"><span>Government</span></div>
+        <div class="navigation-mega-panel">
+          <div class="navigation-mega-grid">
+            <div class="navigation-mega-column">
+              <a href="local.html"><div class="navigation-mega-link"><span>Visa & Immigration</span></div></a>
+              <a href="power.html"><div class="navigation-mega-link"><span>Economy Data</span></div></a>
+              <a href="minisret.html"><div class="navigation-mega-link"><span>Business Portal</span></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation-item">
+        <div class="navigation-link"><span>Tourism</span></div>
+        <div class="navigation-mega-panel">
+          <div class="navigation-mega-grid">
+            <div class="navigation-mega-column">
+              <a href="khf.html"><div class="navigation-mega-link"><span>Tokyo City</span></div></a>
+              <a href="kyoto.html"><div class="navigation-mega-link"><span>Kyoto Heritage</span></div></a>
+              <a href="kjh.html"><div class="navigation-mega-link"><span>Osaka Nightlife</span></div></a>
+              <a href="khf.html"><div class="navigation-mega-link"><span>Mount Fuji</span></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="navigation-actions">
+      <button class="navigation-action-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 21l-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button>
+      <button class="navigation-action-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"></path></svg></button>
+    </div>
+  </div>
+</nav>
+            <dialog id="mobileOverlay" class="navigation-mobile-overlay">
+              <div class="navigation-mobile-header">
+                <a href="index.html">
+                  <div class="navigation-logo">
+                    <span class="navigation-logo-text section-title">
+                      JapanGov
+                    </span>
+                  </div>
+                </a>
+                <button
+                  id="navClose"
+                  aria-label="Close Menu"
+                  class="navigation-mobile-close"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                      <path d="M3 9h18M9 16l3-3l3 3"></path>
+                    </g>
+                  </svg>
+                </button>
+              </div>
+              <div class="navigation-mobile-content">
+                <details class="navigation-mobile-details">
+                  <summary class="navigation-mobile-summary">
+                    <span>Culture</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m6 9l6 6l6-6"
+                      ></path>
+                    </svg>
+                  </summary>
+                  <div class="navigation-mobile-sublinks">
+                    <a href="ifhdfbn.html">
+                      <div><span>Samurai Heritage</span></div>
+                    </a>
+                    <a href="anthem.html">
+                      <div><span>National Anthem</span></div>
+                    </a>
+                    <a href="index.html">
+                      <div><span>National Flag</span></div>
+                    </a>
+                    <a href="anime.html" class="home-navlink">
+                      <div><span>Anime Universe</span></div>
+                    </a>
+                    <a href="toys.html">
+                      <div><span>Trending Toys</span></div>
+                    </a>
+                    <a href="evolution.html">
+                      <div><span>Style &amp; Fashion</span></div>
+                    </a>
+                    <a href="kdrama.html">
+                      <div><span>K-Drama Selection</span></div>
+                    </a>
+                    <a href="hq.html">
+                      <div><span>Music Scene</span></div>
+                    </a>
+                    <a href="gallery.html">
+                      <div><span>Children's Media</span></div>
+                    </a>
+                  </div>
+                </details>
+                <details class="navigation-mobile-details">
+                  <summary class="navigation-mobile-summary">
+                    <span>Lifestyle</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m6 9l6 6l6-6"
+                      ></path>
+                    </svg>
+                  </summary>
+                  <div class="navigation-mobile-sublinks">
+                    <a href="cuisine.html">
+                      <div><span>Cuisine Guide</span></div>
+                    </a>
+                    <a href="xfkjghs.html">
+                      <div><span>Tea Ceremony</span></div>
+                    </a>
+                    <a href="eat.html">
+                      <div><span>Street Food</span></div>
+                    </a>
+                    <a href="girls.html">
+                      <div><span>Girls of Japan</span></div>
+                    </a>
+                    <a href="community.html">
+                      <div><span>Local Communities</span></div>
+                    </a>
+                    <a href="index.html">
+                      <div><span>Social Trends</span></div>
+                    </a>
+                  </div>
+                </details>
+                <a href="explore.html">
+                  <div class="navigation-mobile-link">
+                    <span>Government</span>
+                  </div>
+                </a>
+              <div class="navigation-item" style="position: relative;">
+    <div class="navigation-link" onclick="toggleLangMenu()" style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"></path>
+        </svg>
+        <span id="current-lang">English</span>
+    </div>
+
+    <div id="langMenu" class="lang-dropdown">
+        <a href="javascript:void(0)" onclick="changeLanguage('uz', 'O\'zbekcha')">O'zbekcha</a>
+        <a href="javascript:void(0)" onclick="changeLanguage('en', 'English')">English</a>
+        <a href="javascript:void(0)" onclick="changeLanguage('ru', 'Русский')">Русский</a>
+        <a href="javascript:void(0)" onclick="changeLanguage('ja', '日本語')">日本語</a>
+        <a href="javascript:void(0)" onclick="changeLanguage('zh-CN', '简体中文')">中文</a>
+        <a href="javascript:void(0)" onclick="changeLanguage('fr', 'Français')">Français</a>
+    </div>
+</div>
+
+<div id="google_translate_element" style="display:none;"></div>
+                  </div>
+                </div>
+              </div>
+            </dialog>
+            <div class="navigation-container26">
+              <div class="navigation-container27">
+                <style>
+                  @media (prefers-reduced-motion: reduce) {
+                  .navigation-wrapper, .navigation-mega-panel, .navigation-link::after, .navigation-mobile-summary svg {
+                    transition: none !important;
+                  }
+                  .navigation-item:hover .navigation-mega-panel {
+                    transform: translateX(-50%) translateY(0);
+                  }
+                  }
+                </style>
+              </div>
+            </div>
+            <div class="navigation-container28">
+              <div class="navigation-container29">
+                <script defer="" data-name="navigation-logic">
+                  document.addEventListener('DOMContentLoaded', function() {
+                    (function(){
+                      const navToggle = document.getElementById("navToggle")
+                      const navClose = document.getElementById("navClose")
+                      const mobileOverlay = document.getElementById("mobileOverlay")
+                      const navWrapper = document.querySelector(".navigation-wrapper")
+
+                      let lastScroll = 0
+
+                      navToggle.addEventListener("click", () => {
+                        mobileOverlay.showModal()
+                        navToggle.setAttribute("aria-expanded", "true")
+                        document.body.style.overflow = "hidden"
+                      })
+
+                      navClose.addEventListener("click", () => {
+                        mobileOverlay.close()
+                        navToggle.setAttribute("aria-expanded", "false")
+                        document.body.style.overflow = ""
+                      })
+
+                      mobileOverlay.addEventListener("click", (e) => {
+                        if (e.target === mobileOverlay) {
+                          mobileOverlay.close()
+                          navToggle.setAttribute("aria-expanded", "false")
+                          document.body.style.overflow = ""
+                        }
+                      })
+
+                      window.addEventListener("scroll", () => {
+                        const currentScroll = window.pageYOffset
+
+                        if (currentScroll <= 0) {
+                          navWrapper.style.transform = "translateY(0)"
+                          navWrapper.style.background = "var(--color-surface)"
+                          return
+                        }
+
+                        if (currentScroll > lastScroll && currentScroll > 100) {
+                          navWrapper.style.transform = "translateY(-100%)"
+                        } else {
+                          navWrapper.style.transform = "translateY(0)"
+                          navWrapper.style.background = "color-mix(in oklab, var(--color-surface) 95%, transparent)"
+                        }
+
+                        lastScroll = currentScroll
+                      })
+                    })()
+                  });
+                </script>
+              </div>
+            </div>
+          </div>
+        </navigation-wrapper>
+        <section class="global-navigation-hub">
+          <div class="nav-hub-header">
+            <h2 class="section-title">GLOBAL NAVIGATION</h2>
+            <div class="language-switcher">
+              <div class="flex-row">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                >
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path
+                      d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"
+                    ></path>
+                  </g>
+                </svg>
+                <span>English (EN)</span>
+              </div>
+            </div>
+          </div>
+          <div class="bento-grid">
+            <div class="bento-cell cell-large cell-anime">
+              <img
+                src="https://images.pexels.com/photos/20276428/pexels-photo-20276428.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Anime Section"
+                class="cell-bg"
+              />
+              <div class="cell-content">
+                <h3 class="section-subtitle">ANIME</h3>
+                <p class="section-content">
+                  Global animation phenomena and studio archives.
+                </p>
+                <a href="#">
+                  <div class="btn btn-primary btn-sm">
+                    <span>Explore Gallery</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="bento-cell cell-medium cell-samurai">
+              <img
+                src="https://images.pexels.com/photos/12461375/pexels-photo-12461375.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Samurai Section"
+                class="cell-bg"
+              />
+              <div class="cell-content">
+                <h3 class="section-subtitle">SAMURAI</h3>
+                <p class="section-content">
+                  The bushido code and historical artifacts.
+                </p>
+              </div>
+            </div>
+            <div class="bento-cell cell-small cell-toys">
+              <img
+                src="https://images.pexels.com/photos/29518248/pexels-photo-29518248.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Trending Toys"
+                class="cell-bg"
+              />
+              <div class="cell-content">
+                <h3 class="section-subtitle">TOYS</h3>
+              </div>
+            </div>
+            <div class="bento-cell cell-medium cell-style">
+              <img
+                src="https://images.pexels.com/photos/7780208/pexels-photo-7780208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Japanese Style"
+                class="cell-bg"
+              />
+              <div class="cell-content">
+                <h3 class="section-subtitle">STYLE</h3>
+                <p class="section-content">
+                  Harajuku to Ginza: A fashion evolution.
+                </p>
+              </div>
+            </div>
+            <div class="bento-cell cell-small cell-music">
+              <div class="cell-content">
+                <h3 class="section-subtitle">MUSIC</h3>
+                <div class="flex-row">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                    ></path>
+                  </svg>
+                  <span>Listen Now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="spotlight-carousel">
+          <div id="mainCarousel" class="carousel-container">
+            <div class="carousel-track">
+              <div class="carousel-item active">
+                <img
+                  src="https://images.pexels.com/photos/31723231/pexels-photo-31723231.png?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Featured Story"
+                  class="carousel-img"
+                />
+                <div class="carousel-overlay">
+                  <div class="carousel-content">
+                    <h2 class="section-title">THE ART OF YABUSAME</h2>
+                    <p class="section-content">
+                      Witness the breathtaking precision of traditional
+                      horseback archery festivals.
+                    </p>
+                    <a href="#">
+                      <div class="btn btn-accent">
+                        <span>View Full Story</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/1829980/pexels-photo-1829980.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Seasonal Events"
+                  class="carousel-img"
+                />
+                <div class="carousel-overlay">
+                  <div class="carousel-content">
+                    <h2 class="section-title">AUTUMN AT MATSUMOTO</h2>
+                    <p class="section-content">
+                      Exploring the mirrored reflections of the "Crow Castle" in
+                      seasonal peak.
+                    </p>
+                    <a href="#">
+                      <div class="btn btn-accent">
+                        <span>Explore Seasons</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button
+                id="prevBtn"
+                aria-label="Previous Slide"
+                class="carousel-btn prev"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 12H5m7-7l-7 7l7 7"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                id="nextBtn"
+                aria-label="Next Slide"
+                class="carousel-btn next"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7-7l7 7l7 7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="quick-access-grid">
+          <div class="grid-header">
+            <h2 class="section-title">EXPLORE CATEGORIES</h2>
+            <p class="section-content">
+              Dive deep into our immersive 30+ image galleries for every primary
+              section.
+            </p>
+          </div>
+          <div class="masonry-layout">
+            <div class="masonry-item">
+              <div class="tile-card">
+                <img
+                  src="https://images.pexels.com/photos/34799791/pexels-photo-34799791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="K-Drama"
+                  class="tile-img"
+                />
+                <div class="tile-info">
+                  <span class="tile-count">42 Images</span>
+                  <h3 class="section-subtitle">K-Drama</h3>
+                </div>
+              </div>
+            </div>
+            <div class="masonry-item">
+              <div class="tile-card">
+                <img
+                  src="https://images.pexels.com/photos/28251028/pexels-photo-28251028.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Cuisine"
+                  class="tile-img"
+                />
+                <div class="tile-info">
+                  <span class="tile-count">38 Images</span>
+                  <h3 class="section-subtitle">Cuisine</h3>
+                </div>
+              </div>
+            </div>
+            <div class="masonry-item">
+              <div class="tile-card">
+                <img
+                  src="https://images.pexels.com/photos/32658950/pexels-photo-32658950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Samurai"
+                  class="tile-img"
+                />
+                <div class="tile-info">
+                  <span class="tile-count">56 Images</span>
+                  <h3 class="section-subtitle">Samurai</h3>
+                </div>
+              </div>
+            </div>
+            <div class="masonry-item">
+              <div class="tile-card">
+                <img
+                  src="https://images.pexels.com/photos/6182249/pexels-photo-6182249.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Children"
+                  class="tile-img"
+                />
+                <div class="tile-info">
+                  <span class="tile-count">31 Images</span>
+                  <h3 class="section-subtitle">Children</h3>
+                </div>
+              </div>
+            </div>
+            <div class="masonry-item">
+              <div class="tile-card">
+                <img
+                  src="https://images.pexels.com/photos/32222706/pexels-photo-32222706.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Toys"
+                  class="tile-img"
+                />
+                <div class="tile-info">
+                  <span class="tile-count">45 Images</span>
+                  <h3 class="section-subtitle">Trending Toys</h3>
+                </div>
+              </div>
+            </div>
+            <div class="masonry-item">
+              <div class="tile-card">
+                <img
+                  src="https://images.pexels.com/photos/29241378/pexels-photo-29241378.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                  alt="Girls"
+                  class="tile-img"
+                />
+                <div class="tile-info">
+                  <span class="tile-count">33 Images</span>
+                  <h3 class="section-subtitle">Girls</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="latest-updates-trends">
+          <div class="updates-header">
+            <h2 class="section-title">LATEST TRENDS</h2>
+            <div class="filter-pills">
+              <button class="pill active">All</button>
+              <button class="pill">Articles</button>
+              <button class="pill">Galleries</button>
+              <button class="pill">Videos</button>
+            </div>
+          </div>
+          <div class="horizontal-scroller">
+            <div class="update-card">
+              <div class="card-tag"><span>Gallery Drop</span></div>
+              <img
+                src="https://images.pexels.com/photos/3661222/pexels-photo-3661222.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Update 1"
+              />
+              <div class="card-body">
+                <h4 class="section-subtitle">Wooden Toy Masters</h4>
+                <p class="section-content">
+                  Discover the artisans behind Japan's most iconic wooden toys.
+                </p>
+              </div>
+            </div>
+            <div class="update-card">
+              <div class="card-tag"><span>Trending</span></div>
+              <img
+                src="https://images.pexels.com/photos/15130364/pexels-photo-15130364.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Update 2"
+              />
+              <div class="card-body">
+                <h4 class="section-subtitle">Kawaii Culture 2026</h4>
+                <p class="section-content">
+                  The latest shifts in plush design and global aesthetics.
+                </p>
+              </div>
+            </div>
+            <div class="update-card">
+              <div class="card-tag"><span>Article</span></div>
+              <img
+                src="https://images.pexels.com/photos/31249245/pexels-photo-31249245.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Update 3"
+              />
+              <div class="card-body">
+                <h4 class="section-subtitle">Bushido in Modernity</h4>
+                <p class="section-content">
+                  How samurai values continue to shape Japanese leadership.
+                </p>
+              </div>
+            </div>
+            <div class="update-card">
+              <div class="card-tag"><span>Video</span></div>
+              <img
+                src="https://images.pexels.com/photos/8363119/pexels-photo-8363119.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="Update 4"
+              />
+              <div class="card-body">
+                <h4 class="section-subtitle">Education &amp; Play</h4>
+                <p class="section-content">
+                  A deep dive into Japan's innovative early childhood centers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="about-japangov-snapshot">
+          <div class="about-container">
+            <div class="about-visual">
+              <img
+                src="https://images.pexels.com/photos/7780083/pexels-photo-7780083.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1500"
+                alt="JapanGov Mission"
+                class="about-img"
+              />
+              <div class="mission-badge">
+                <span class="badge-text">30+ IMAGES PER SECTION</span>
+              </div>
+            </div>
+            <div class="about-content">
+              <h2 class="section-title">ABOUT JAPAN GOV</h2>
+              <p class="section-content">
+                JapanGov is a professional, high-end mega-portal dedicated to
+                the diverse cultural tapestry of Japan. Our mission is to
+                provide an unparalleled digital gateway to the heart of Japanese
+                identity—from the ancient codes of the Samurai to the
+                cutting-edge trends of modern Style and Anime.
+              </p>
+              <p class="section-content">
+                We are committed to professional design and immersive
+                storytelling. Each primary section on our platform is a
+                standalone universe, containing at least 30 high-quality images
+                and curated insights, ensuring a deep and granular exploration
+                for every visitor.
+              </p>
+              <div class="about-stats">
+                <div class="stat-item">
+                  <span class="stat-num">12+</span>
+                  <span class="stat-desc">Primary Sections</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num">500+</span>
+                  <span class="stat-desc">HD Image Assets</span>
+                </div>
+              </div>
+              <a href="#">
+                <div class="btn btn-outline">
+                  <span>Learn More About Our Mission</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="featured-resources">
+          <div class="resources-container">
+            <div class="resources-header">
+              <h2 class="section-title">FEATURED RESOURCES</h2>
+              <p class="section-content">
+                Access our digital library, media kits, and educational tools.
+              </p>
+            </div>
+            <div class="resources-grid">
+              <div class="resource-item">
+                <div class="resource-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                      ></path>
+                      <path d="m7 10l5 5l5-5"></path>
+                    </g>
+                  </svg>
+                </div>
+                <h3 class="section-subtitle">Press Media Kit</h3>
+                <p class="section-content">
+                  Official branding and high-res assets for global press
+                  coverage.
+                </p>
+                <a href="#">
+                  <div class="btn-link"><span>Download Kit</span></div>
+                </a>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                      ></path>
+                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                      <circle cx="11.5" cy="14.5" r="2.5"></circle>
+                      <path d="M13.3 16.3L15 18"></path>
+                    </g>
+                  </svg>
+                </div>
+                <h3 class="section-subtitle">Section Sitemaps</h3>
+                <p class="section-content">
+                  Detailed hierarchical maps for granular content navigation.
+                </p>
+                <a href="#">
+                  <div class="btn-link"><span>View Sitemaps</span></div>
+                </a>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M11 22H5.5a1 1 0 0 1 0-5h4.501M21 22l-1.879-1.878"
+                      ></path>
+                      <path
+                        d="M3 19.5v-15A2.5 2.5 0 0 1 5.5 2H18a1 1 0 0 1 1 1v8"
+                      ></path>
+                      <circle cx="17" cy="18" r="3"></circle>
+                    </g>
+                  </svg>
+                </div>
+                <h3 class="section-subtitle">Image Library</h3>
+                <p class="section-content">
+                  Browse our full collection of 500+ high-quality cultural
+                  images.
+                </p>
+                <a href="#">
+                  <div class="btn-link"><span>Open Library</span></div>
+                </a>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"
+                      ></path>
+                    </g>
+                  </svg>
+                </div>
+                <h3 class="section-subtitle">Global Partners</h3>
+                <p class="section-content">
+                  Collaboration portals for international cultural institutions.
+                </p>
+                <a href="#">
+                  <div class="btn-link"><span>Partner Portal</span></div>
+                </a>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <path d="M10 18h10m-3 3l3-3l-3-3M3 11h.01"></path>
+                      <rect width="5" height="8" x="15" y="3" rx="2.5"></rect>
+                      <rect width="5" height="8" x="6" y="3" rx="2.5"></rect>
+                    </g>
+                  </svg>
+                </div>
+                <h3 class="section-subtitle">Educator Hub</h3>
+                <p class="section-content">
+                  Curated materials for schools and cultural educators.
+                </p>
+                <a href="#">
+                  <div class="btn-link"><span>Access Hub</span></div>
+                </a>
+              </div>
+              <div class="resource-item">
+                <div class="resource-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 12h14m-7-7l7 7l-7 7"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="section-subtitle">National Anthem</h3>
+                <p class="section-content">
+                  Official recordings and lyrical translations of Kimigayo.
+                </p>
+                <a href="#">
+                  <div class="btn-link"><span>Listen Now</span></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="home-container2">
+          <div class="home-container3">
+            <style>
+                      @keyframes scrollWheel {0% {opacity: 1;
+              transform: translate(-50%, 0);}
+              100% {opacity: 0;
+              transform: translate(-50%, 20px);}}
+            </style>
+          </div>
+        </div>
+        <div class="home-container4">
+          <div class="home-container5">
+            <script defer="" data-name="japangov-interactions">
+              document.addEventListener('DOMContentLoaded', function() {
+                (function(){
+                  const carouselTrack = document.querySelector(".carousel-track")
+                  const slides = Array.from(document.querySelectorAll(".carousel-item"))
+                  const nextBtn = document.getElementById("nextBtn")
+                  const prevBtn = document.getElementById("prevBtn")
+
+                  let currentIndex = 0
+
+                  function updateCarousel() {
+                    carouselTrack.style.transform = `translateX(-${currentIndex * 100}%)`
+                    slides.forEach((slide, index) => {
+                      slide.classList.toggle("active", index === currentIndex)
+                    })
+                  }
+
+                  nextBtn.addEventListener("click", () => {
+                    currentIndex = (currentIndex + 1) % slides.length
+                    updateCarousel()
+                  })
+
+                  prevBtn.addEventListener("click", () => {
+                    currentIndex = (currentIndex - 1 + slides.length) % slides.length
+                    updateCarousel()
+                  })
+
+                  // Auto-play
+                  let autoPlayInterval = setInterval(() => {
+                    currentIndex = (currentIndex + 1) % slides.length
+                    updateCarousel()
+                  }, 5000)
+
+                  document.getElementById("mainCarousel").addEventListener("mouseenter", () => clearInterval(autoPlayInterval))
+                  document.getElementById("mainCarousel").addEventListener("mouseleave", () => {
+                    autoPlayInterval = setInterval(() => {
+                      currentIndex = (currentIndex + 1) % slides.length
+                      updateCarousel()
+                    }, 5000)
+                  })
+
+                  // Parallax Scroll Effect for Hero
+                  window.addEventListener("scroll", () => {
+                    const scrolled = window.pageYOffset
+                    const heroVideo = document.querySelector(".hero-video")
+                    const heroContent = document.querySelector(".hero-content")
+
+                    if (heroVideo) {
+                      heroVideo.style.transform = `translateY(${scrolled * 0.5}px)`
+                    }
+                    if (heroContent) {
+                      heroContent.style.transform = `translateY(${scrolled * 0.3}px)`
+                      heroContent.style.opacity = 1 - scrolled / 700
+                    }
+                  })
+
+                  // Filter Pill Interaction
+                  const pills = document.querySelectorAll(".pill")
+                  pills.forEach((pill) => {
+                    pill.addEventListener("click", () => {
+                      pills.forEach((p) => p.classList.remove("active"))
+                      pill.classList.add("active")
+                    })
+                  })
+
+                  // Intersection Observer for Reveal Animations
+                  const observerOptions = {
+                    threshold: 0.1,
+                  }
+
+                  const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                      if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1"
+                        entry.target.style.transform = "translateY(0)"
+                      }
+                    })
+                  }, observerOptions)
+
+                  document.querySelectorAll(".bento-cell, .tile-card, .update-card, .resource-item").forEach((el) => {
+                    el.style.opacity = "0"
+                    el.style.transform = "translateY(30px)"
+                    el.style.transition = "all 0.6s cubic-bezier(0.22, 1, 0.36, 1)"
+                    observer.observe(el)
+                  })
+                })()
+              });
+            </script>
+          </div>
+        </div>
+        <footer-wrapper class="footer-wrapper">
+          <!--Footer component-->
+          <div class="footer-container1">
+            <footer class="footer-root">
+              <div class="footer-background">
+                <img
+                  src="https://images.pexels.com/photos/31416399/pexels-photo-31416399.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=200"
+                  alt="Tokyo Night Skyline"
+                  class="footer-bg-image"
+                />
+                <div class="footer-overlay"></div>
+              </div>
+              <div class="footer-container">
+                <div class="footer-top">
+                  <div class="footer-brand-section">
+                    <div class="footer-logo-wrapper">
+                      <span class="footer-logo-text">JapanGov</span>
+                      <div class="footer-logo-accent"></div>
+                    </div>
+                    <p class="footer-brand-description section-content">
+                      The ultimate gateway to the Land of the Rising Sun. From
+                      ancient samurai traditions to the pulse of modern anime,
+                      JapanGov bridges heritage and future.
+                    </p>
+                    <div class="footer-social-links">
+                      <a href="#">
+                        <div aria-label="Facebook" class="footer-social-icon">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                            ></path>
+                          </svg>
+                        </div>
+                      </a>
+                      <a href="#">
+                        <div aria-label="Twitter" class="footer-social-icon">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6c2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4c-.9-4.2 4-6.6 7-3.8c1.1 0 3-1.2 3-1.2"
+                            ></path>
+                          </svg>
+                        </div>
+                      </a>
+                      <a href="#">
+                        <div aria-label="Instagram" class="footer-social-icon">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                          >
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                            >
+                              <rect
+                                width="20"
+                                height="20"
+                                x="2"
+                                y="2"
+                                rx="5"
+                                ry="5"
+                              ></rect>
+                              <path
+                                d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"
+                              ></path>
+                            </g>
+                          </svg>
+                        </div>
+                      </a>
+                      <a href="#">
+                        <div aria-label="YouTube" class="footer-social-icon">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                          >
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                            >
+                              <path
+                                d="M2.5 17a24.1 24.1 0 0 1 0-10a2 2 0 0 1 1.4-1.4a49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10a2 2 0 0 1-1.4 1.4a49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"
+                              ></path>
+                              <path d="m10 15l5-3l-5-3z"></path>
+                            </g>
+                          </svg>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="footer-nav-grid">
+                    <div class="footer-nav-column">
+                      <h2 class="footer-nav-title section-subtitle">
+                        Culture &amp; History
+                      </h2>
+                      <ul class="footer-nav-list">
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Samurai Heritage</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="tea.html">
+                            <div class="footer-nav-link">
+                              <span>Tea Ceremonies</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>National Anthem</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Flag Symbolism</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Ancient Shrines</span>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="footer-nav-column">
+                      <h2 class="footer-nav-title section-subtitle">
+                        Modern Pulse
+                      </h2>
+                      <ul class="footer-nav-list">
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Anime Universe</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>K-Drama Fusion</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Trending Toys</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>J-Pop &amp; Music</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Tokyo Style</span>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="footer-nav-column">
+                      <h2 class="footer-nav-title section-subtitle">
+                        Lifestyle
+                      </h2>
+                      <ul class="footer-nav-list">
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Gourmet Cuisine</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Children's World</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Fashion Trends</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Travel Guides</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Seasonal Events</span>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="footer-nav-column">
+                      <h2 class="footer-nav-title section-subtitle">
+                        Portal Services
+                      </h2>
+                      <ul class="footer-nav-list">
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Citizenship Info</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Tourism Board</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Business Portal</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Media Center</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li class="footer-nav-item">
+                          <a href="#">
+                            <div class="footer-nav-link">
+                              <span>Contact Us</span>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="footer-newsletter-section">
+                  <div class="footer-newsletter-content">
+                    <h2 class="footer-newsletter-heading section-title">
+                      Join the Rising Sun Circle
+                    </h2>
+                    <p class="footer-newsletter-text section-content">
+                      Receive exclusive insights into Japanese culture, trends,
+                      and official updates directly in your inbox.
+                    </p>
+                  </div>
+                  <form
+                    action="/subscribe"
+                    method="POST"
+                    data-form-id="f2cb8b78-2926-47e9-998c-f236d6fe9f42"
+                    class="footer-newsletter-form"
+                  >
+                    <div class="footer-input-group">
+                      <input
+                        type="email"
+                        placeholder="Your email address"
+                        required="true"
+                        aria-label="Email address"
+                        id="thq_textinput_IK4C"
+                        name="textinput"
+                        data-form-field-id="thq_textinput_IK4C"
+                        class="footer-newsletter-input"
+                      />
+                      <button
+                        type="submit"
+                        id="thq_button_DsNB"
+                        name="button"
+                        data-form-field-id="thq_button_DsNB"
+                        class="footer-newsletter-btn btn btn-primary"
+                      >
+                        <span>Subscribe</span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 12h14m-7-7l7 7l-7 7"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+                <div class="footer-bottom">
+                  <div class="footer-bottom-content">
+                    <p class="footer-copyright">
+                      &amp;copy; 2026 JapanGov Mega-Portal. All rights reserved.
+                    </p>
+                    <div class="footer-legal-links">
+                      <a href="#">
+                        <div class="footer-legal-link">
+                          <span>Privacy Policy</span>
+                        </div>
+                      </a>
+                      <a href="#">
+                        <div class="footer-legal-link">
+                          <span>Terms of Service</span>
+                        </div>
+                      </a>
+                      <a href="#">
+                        <div class="footer-legal-link">
+                          <span>Accessibility</span>
+                        </div>
+                      </a>
+                      <a href="#">
+                        <div class="footer-legal-link">
+                          <span>Sitemap</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                  <div id="footerScrollTop" class="footer-scroll-top">
+                    <span class="footer-scroll-text">Back to Top</span>
+                    <div class="footer-scroll-circle">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        class="footer-icon24"
+                      >
+                        <path
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 12h14m-7-7l7 7l-7 7"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </footer>
+            <div class="footer-container2">
+              <div class="footer-container3">
+                <script defer="" data-name="footer-logic">
+                  document.addEventListener('DOMContentLoaded', function() {
+                    (function(){
+                      const scrollTopBtn = document.getElementById("footerScrollTop")
+
+                      if (scrollTopBtn) {
+                        scrollTopBtn.addEventListener("click", () => {
+                          window.scrollTo({
+                            top: 0,
+                            behavior: "smooth",
+                          })
+                        })
+                      }
+
+                      const newsletterForm = document.querySelector(".footer-newsletter-form")
+                      if (newsletterForm) {
+                        newsletterForm.addEventListener("submit", (e) => {
+                          const input = newsletterForm.querySelector("input")
+                          const btn = newsletterForm.querySelector("button")
+
+                          if (input.value) {
+                            btn.disabled = true
+                            btn.innerHTML = "<span>Subscribed!</span>"
+                            btn.style.backgroundColor = "#2ecc71"
+                            btn.style.borderColor = "#2ecc71"
+
+                            input.value = ""
+                            input.disabled = true
+
+                            const successMsg = document.createElement("p")
+                            successMsg.textContent = "Welcome to the circle. Arigato!"
+                            successMsg.style.color = "#2ecc71"
+                            successMsg.style.fontSize = "var(--font-size-xs)"
+                            successMsg.style.marginTop = "var(--spacing-sm)"
+                            newsletterForm.appendChild(successMsg)
+                          }
+                        })
+                      }
+
+                      const socialIcons = document.querySelectorAll(".footer-social-icon")
+                      socialIcons.forEach((icon) => {
+                        icon.addEventListener("mouseenter", () => {
+                          icon.style.transition = "all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+                        })
+                      })
+                    })()
+                  });
+                </script>
+              </div>
+            </div>
+          </div>
+        </footer-wrapper>
+        <a href="https://play.teleporthq.io/signup">
+          <div aria-label="Sign up to TeleportHQ" class="home-container6">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 19 21"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="home-icon45"
+            >
+              <path
+                d="M9.1017 4.64355H2.17867C0.711684 4.64355 -0.477539 5.79975 -0.477539 7.22599V13.9567C-0.477539 15.3829 0.711684 16.5391 2.17867 16.5391H9.1017C10.5687 16.5391 11.7579 15.3829 11.7579 13.9567V7.22599C11.7579 5.79975 10.5687 4.64355 9.1017 4.64355Z"
+                fill="#B23ADE"
+              ></path>
+              <path
+                d="M10.9733 12.7878C14.4208 12.7878 17.2156 10.0706 17.2156 6.71886C17.2156 3.3671 14.4208 0.649963 10.9733 0.649963C7.52573 0.649963 4.73096 3.3671 4.73096 6.71886C4.73096 10.0706 7.52573 12.7878 10.9733 12.7878Z"
+                fill="#FF5C5C"
+              ></path>
+              <path
+                d="M17.7373 13.3654C19.1497 14.1588 19.1497 15.4634 17.7373 16.2493L10.0865 20.5387C8.67402 21.332 7.51855 20.6836 7.51855 19.0968V10.5141C7.51855 8.92916 8.67402 8.2807 10.0865 9.07221L17.7373 13.3654Z"
+                fill="#2874DE"
+              ></path>
+            </svg>
+            <span class="home-text26">Built in TeleportHQ</span>
+          </div>
+        </a>
+      </div>
+      <link
+        rel="canonical"
+        href="https://whole-high-level-woodpecker-lif1f6.teleporthq.app/"
+      />
+    </div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'uz,en,ru,ja,zh-CN,fr',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function changeLanguage(langCode, langName) {
+            var select = document.querySelector('select.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+                document.getElementById('current-lang').textContent = langName;
+            }
+            toggleLangMenu();
+        }
+
+        function toggleLangMenu() {
+            var menu = document.getElementById('langMenu');
+            menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.navigation-item')) {
+                var menu = document.getElementById('langMenu');
+                if(menu) menu.style.display = 'none';
+            }
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    </body>
+</html>

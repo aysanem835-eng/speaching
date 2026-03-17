@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Fuji: The Sacred Peak | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --fuji-blue: #a5c3cf; --gold: #d4af37; --white: #f4f4f4; }
+        body { margin: 0; background: #fff; color: #333; font-family: 'Inter', sans-serif; }
+        
+        .fuji-hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.8)), 
+                        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .fuji-hero h1 {
+            font-family: 'Cinzel', serif; font-size: 5rem; margin: 0; color: #111;
+            letter-spacing: 15px; border-bottom: 2px solid var(--gold);
+        }
+
+        .fuji-info { max-width: 900px; margin: -100px auto 100px; background: #fff; padding: 60px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-radius: 5px; text-align: center; }
+        .fuji-info h2 { font-family: 'Cinzel'; color: var(--gold); }
+        .fuji-info p { line-height: 1.8; font-size: 1.1rem; color: #555; }
+        
+        .season-grid { display: flex; justify-content: space-around; padding: 50px 5%; background: #f9f9f9; }
+        .season-item { text-align: center; padding: 20px; }
+        .season-item span { display: block; font-size: 2rem; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <section class="fuji-hero">
+        <h1>FUJI-SAN</h1>
+        <p style="color: #444; letter-spacing: 5px; margin-top: 20px;">THE SACRED SYMBOL OF NIPPON</p>
+    </section>
+
+    <div class="fuji-info">
+        <h2>Eternal Beauty</h2>
+        <p>Mount Fuji Yaponiyaning eng baland cho'qqisi (3776 m) bo'lib, u asrlar davomida rassomlar va shoirlarni ilhomlantirib kelgan. U UNESCO Butunjahon merosi ro'yxatiga kiritilgan.</p>
+        <p>Eng chiroyli ko'rinishni Besh ko'l (Fuji Five Lakes) hududidan kuzatish mumkin.</p>
+    </div>
+
+    <div class="season-grid">
+        <div class="season-item"><span>🌸</span><h4>Spring</h4><p>Sakura bilan uyg'unlik</p></div>
+        <div class="season-item"><span>❄️</span><h4>Winter</h4><p>Qorli mukammallik</p></div>
+        <div class="season-item"><span>🍁</span><h4>Autumn</h4><p>Qizil barglar fasli</p></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeechMaster AI | USA Female Voice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #030712;
+            --card: #111827;
+            --primary: #8b5cf6;
+            --accent: #d946ef;
+            --success: #10b981;
+            --error: #ef4444;
+            --text: #f3f4f6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: radial-gradient(circle at top right, #1e1b4b, #030712); color: var(--text); display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
+        .app-container { width: 100%; max-width: 800px; background: rgba(17, 24, 39, 0.8); backdrop-filter: blur(15px); border-radius: 32px; padding: 35px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+
+        header { text-align: center; margin-bottom: 25px; }
+        .logo { font-size: 1.8rem; font-weight: 800; background: linear-gradient(to right, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 25px; }
+        .lvl-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 0.8rem; }
+        .lvl-btn.active { background: var(--primary); color: white; border: none; box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); }
+
+        .player-zone { text-align: center; padding: 30px; border-radius: 24px; background: rgba(0,0,0,0.3); margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .play-btn { width: 85px; height: 85px; background: white; border: none; border-radius: 50%; color: var(--bg); font-size: 32px; cursor: pointer; transition: 0.3s; margin-bottom: 15px; }
+        .play-btn:hover { transform: scale(1.1); box-shadow: 0 0 30px rgba(255,255,255,0.2); }
+
+        .settings { font-size: 0.9rem; color: #94a3b8; display: flex; justify-content: center; gap: 15px; }
+        select { background: #1f2937; color: white; border: 1px solid #374151; padding: 5px 10px; border-radius: 8px; }
+
+        textarea { width: 100%; height: 120px; background: rgba(0,0,0,0.2); border: 2px solid #374151; border-radius: 20px; padding: 20px; color: white; font-size: 1.1rem; resize: none; margin-bottom: 20px; transition: 0.3s; }
+        textarea:focus { border-color: var(--primary); outline: none; background: rgba(0,0,0,0.4); }
+
+        .btns-row { display: flex; gap: 15px; }
+        .btn { flex: 1; padding: 16px; border-radius: 16px; border: none; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        .btn-check { background: var(--success); color: white; }
+        .btn-giveup { background: #374151; color: #94a3b8; }
+
+        .reveal-box { margin-top: 20px; padding: 25px; background: rgba(139, 92, 246, 0.1); border-radius: 20px; border: 1px solid var(--primary); display: none; text-align: center; animation: fadeInUp 0.4s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .bar { width: 100%; height: 8px; background: #1f2937; border-radius: 10px; margin-top: 30px; overflow: hidden; }
+        .fill { height: 100%; background: linear-gradient(to right, var(--primary), var(--accent)); width: 0%; transition: 0.5s; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="logo">SpeechMaster AI</div>
+        <p style="color: #6b7280; font-size: 0.85rem; margin-top: 5px;">Native USA Female Voice Practice</p>
+    </header>
+
+    <div class="nav-levels">
+        <button class="lvl-btn active" onclick="setLvl('b1', this)">Beginner 1</button>
+        <button class="lvl-btn" onclick="setLvl('b2', this)">Beginner 2</button>
+        <button class="lvl-btn" onclick="setLvl('i1', this)">Inter 1</button>
+        <button class="lvl-btn" onclick="setLvl('i2', this)">Inter 2</button>
+        <button class="lvl-btn" onclick="setLvl('a1', this)">Advanced 1</button>
+        <button class="lvl-btn" onclick="setLvl('a2', this)">Advanced 2</button>
+    </div>
+
+    <div class="player-zone">
+        <button class="play-btn" onclick="speak()"><i class="fas fa-play"></i></button>
+        <div class="settings">
+            <span>Voice: <b>USA Female AI</b></span>
+            <span>Speed: <input type="range" id="rate" min="0.5" max="1" step="0.1" value="0.9"></span>
+        </div>
+    </div>
+
+    <textarea id="userInput" placeholder="Listen to the AI voice and type here..."></textarea>
+    
+    <div class="btns-row">
+        <button class="btn btn-giveup" onclick="showAnswer()">Give Up 🏳️</button>
+        <button class="btn btn-check" onclick="check()">Check Answer</button>
+    </div>
+
+    <div class="reveal-box" id="revealBox">
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 5px;">THE CORRECT PHRASE WAS:</p>
+        <h3 id="correctText" style="margin-bottom: 20px; color: white;"></h3>
+        <button class="btn btn-check" style="max-width: 200px; background: var(--primary);" onclick="nextQ()">Next Phrase ✨</button>
+    </div>
+
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <p style="text-align: center; font-size: 0.75rem; color: #4b5563; margin-top: 10px;">Phrase <span id="qIdx">1</span> of 50</p>
+</div>
+<div class="ad-container">
+        <div class="ad-label">this is cool</div>
+        <div class="ad-content">
+            <h3>about japan</h3>
+            <p>check this</p>
+            <button class="portal-btn" onclick="goToJapan()">
+                check this review <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+<script>
+    // Database with all levels (Full 300 phrases)
+    const db = {
+        b1: ["Hello", "How are you", "Good morning", "What is your name", "I am a student", "Thank you", "You are welcome", "Nice to meet you", "Where are you from", "I am from Uzbekistan", "Excuse me", "I am sorry", "Please help me", "How much is this", "I like apples", "She is my friend", "They are happy", "It is a sunny day", "What time is it", "I am hungry", "My father is a doctor", "Where is the bus stop", "I love my family", "Open the door", "Close the window", "Sit down", "Stand up", "Look at me", "Listen to the music", "I have a cat", "Do you speak English", "Yes I do", "No I do not", "This is my house", "The car is blue", "I am tired", "Let's go home", "Where is the toilet", "I am drinking tea", "He is eating bread", "We are playing", "It is cold today", "Happy birthday", "Good night", "See you later", "Take care", "I am ten years old", "What is that", "Give me a pen", "I am learning"],
+        b2: ["I live in a big city", "My brother plays football", "Can you repeat that", "I do not understand", "What does this mean", "How do you spell it", "Where do you work", "I want to go to the park", "The flowers are beautiful", "I am wearing a shirt", "He is very tall", "She has long hair", "The food is delicious", "It is raining outside", "I like reading books", "We watch TV in the evening", "My mother is cooking", "I have a green bicycle", "The school is near my house", "I am going to the shop", "Wait for me", "Call me tomorrow", "I am busy now", "Which color do you like", "I am learning English", "The coffee is too hot", "I am lost", "Follow me", "Everything is fine", "I need a doctor", "Where can I buy a ticket", "I am waiting for you", "Tell me the truth", "I forgot my keys", "The water is cold", "I am thirsty", "It is a secret", "Do you like music", "I am watching a movie", "She is a teacher", "He lives in London", "The sky is blue", "I am very happy", "We are best friends", "I have a question", "Don't worry", "Be careful", "Stop talking", "Turn left", "Turn right"],
+        i1: ["I have been studying for two hours", "She has lived here since 2010", "I will call you when I arrive", "The movie was more interesting than the book", "I think you should go to the doctor", "If I were you I would tell the truth", "I used to play the piano when I was young", "He told me that he was busy", "I am looking forward to seeing you", "Despite the rain we went for a walk", "The house was built fifty years ago", "I would rather stay at home tonight", "I am not used to waking up so early", "Could you tell me how to get to the station", "I have never been to America before", "It is not as easy as it looks", "I wish I had more free time", "I have already finished my homework", "The man who lives next door is a pilot", "I enjoy listening to jazz music", "She suggested going to the cinema", "I am not sure what to do next", "The match was cancelled due to the weather", "I have no idea where she is", "I will let you know as soon as possible", "He is the smartest student in our class", "I cannot wait to go on holiday", "I am thinking about buying a new car", "It depends on the situation", "I agree with you to some extent", "I am trying my best to learn English", "I have a lot of work to do", "She is much older than she looks", "I am interested in history", "We have known each other for a long time", "I am looking for my glasses", "I will take care of it", "The results were very surprising", "I am proud of my achievements", "I am afraid of spiders", "It doesn't matter at all", "I am in a hurry", "I forgot what I wanted to say", "I am impressed by your work", "I am planning to move to another city", "The prices are rising rapidly", "I have a sharp pain in my back", "I am good at mathematics", "I need to practice more", "Let's keep in touch"],
+        i2: ["By the time you arrive I will have finished", "I would have come if I had known", "The project was completed ahead of schedule", "I am considering changing my job", "It is vital that we make a decision soon", "I am tired of listening to your complaints", "The more you study the more you learn", "I am looking for a place to stay", "I was just about to leave when you called", "The company is expanding its business", "I have a feeling that something is wrong", "He is known for his great sense of humor", "I am having difficulty understanding this", "The car broke down in the middle of nowhere", "I am really disappointed with the service", "I have a high opinion of his work", "I am taking part in a competition", "The situation is getting worse every day", "I have a lot in common with my sister", "I am not in the mood for joking", "The exhibition was worth visiting", "I am responsible for this project", "I have a vague memory of that event", "I am convinced that he is right", "The weather is expected to improve tomorrow", "I am struggling to find a solution", "I have a great deal of respect for him", "I am used to working under pressure", "The news came as a shock to everyone", "I am worried about the future", "I have a busy schedule this week", "I am curious to know what happened", "The instructions were very clear", "I am fond of classical music", "I have a lot of things to take care of", "I am confident that we will win", "The problem needs to be addressed immediately", "I am ashamed of my behavior", "I have a good relationship with my boss", "I am satisfied with the results", "The movie was absolutely hilarious", "I am looking for an opportunity to travel", "I have a tendency to oversleep", "I am not satisfied with your explanation", "The area is famous for its history", "I am familiar with this software", "I have a strong desire to succeed", "I am capable of doing it myself", "The truth will eventually come out", "I am grateful for your help"],
+        a1: ["The economic implications of this policy are far reaching", "Notwithstanding the evidence he refused to admit it", "Under no circumstances should you disclose this information", "The phenomenon can be attributed to several factors", "I am of the opinion that we should proceed with caution", "The intricate details of the proposal need to be reviewed", "The project was executed with great precision", "I am inclined to agree with your assessment", "The findings were consistent with previous research", "I am reluctant to make any further comments", "The discrepancy in the data is quite concerning", "I am deeply honored to receive this award", "The objective is to enhance the efficiency of the system", "I am aware of the challenges that lie ahead", "The concept is based on a very simple idea", "I am confident that we can overcome these obstacles", "The feedback we received was overwhelmingly positive", "I am determined to achieve my goals", "The strategy proved to be highly effective", "I am committed to providing the best service", "The issue has been discussed at length", "I am looking for ways to improve our performance", "The results are indicative of a broader trend", "I am skeptical about the feasibility of the plan", "The initiative was met with strong support", "I am passionate about what I do", "The impact of the crisis was felt worldwide", "I am grateful for the opportunity to work here", "The transition to the new system was smooth", "I am eager to hear your thoughts on this", "The research provides valuable insights into the problem", "I am impressed by the progress you have made", "The target audience for this product is young adults", "I am optimistic about the future of the company", "The decision was made after careful consideration", "I am mindful of the potential risks", "The collaboration was a great success", "I am appreciative of your hard work", "The guidelines are intended to ensure safety", "I am constantly looking for new challenges", "The project is currently under development", "I am convinced that this is the best approach", "The atmosphere in the office is very positive", "I am pleased to inform you that you have been selected", "The analysis revealed some interesting patterns", "I am dedicated to my career", "The product is designed to meet the needs of our customers", "I am thrilled to be a part of this team", "The goal is to create a sustainable future", "I am ready to take on new responsibilities"],
+        a2: ["The intricate complexities of the legal system can be daunting", "The shift in public opinion was remarkably swift", "The company has demonstrated remarkable resilience", "The findings of the study have significant implications", "I am writing to express my profound dissatisfaction", "The project was hindered by a lack of resources", "I am delighted to accept your invitation", "The initiative aimed at reducing carbon emissions", "I am impressed by your attention to detail", "The policy has undergone several revisions", "I am committed to fostering a diverse environment", "The results exceed our initial expectations", "I am writing on behalf of my colleagues", "The technology has evolved significantly over the years", "I am eager to explore new possibilities", "The strategy focused on long term growth", "I am grateful for your continued support", "The event was a testament to our success", "I am confident in our ability to deliver", "The decision sparked a heated debate", "I am looking for a more challenging role", "The report highlights the need for urgent action", "I am pleased with the progress we have made", "The collaboration led to a breakthrough", "I am dedicated to continuous improvement", "The feedback was instrumental in our success", "I am writing to confirm our agreement", "The project was a collaborative effort", "I am optimistic about the upcoming year", "The research shed light on a complex issue", "I am impressed by the creativity of the team", "The objective is to maximize efficiency", "I am aware of the potential consequences", "The initiative was a major milestone", "I am thrilled with the outcome of the project", "The guidelines were strictly followed", "I am constantly seeking new opportunities", "The analysis provided a comprehensive overview", "I am convinced of the benefits of this approach", "The atmosphere was one of mutual respect", "I am pleased to announce the launch of our new product", "The results are a reflection of our hard work", "I am dedicated to achieving excellence", "The product is the result of years of research", "I am honored to be associated with this project", "The goal is to make a positive impact", "I am ready for the challenges ahead", "The success of the project was due to teamwork", "I am looking forward to our future collaboration", "The journey has been truly rewarding"]
+    };
+
+    let curLvl = 'b1';
+    let curIdx = 0;
+    let synth = window.speechSynthesis;
+
+    function setLvl(lvl, btn) {
+        curLvl = lvl;
+        curIdx = 0;
+        document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        update();
+    }
+
+    function speak() {
+        if (synth.speaking) synth.cancel();
+        let utterance = new SpeechSynthesisUtterance(db[curLvl][curIdx]);
+        let voices = synth.getVoices();
+        
+        // Siri-like AI Voice Search (Google US English or Samantha)
+        let aiVoice = voices.find(v => 
+            v.name.includes('Google US English') || 
+            v.name.includes('Samantha') || 
+            v.name.includes('Female')
+        );
+
+        utterance.voice = aiVoice || voices[0];
+        utterance.pitch = 1.1; // AI-like sweetness
+        utterance.rate = document.getElementById('rate').value;
+        utterance.lang = 'en-US';
+        
+        synth.speak(utterance);
+    }
+
+    function check() {
+        let u = document.getElementById('userInput').value.trim().toLowerCase().replace(/[.?!,]/g,"");
+        let c = db[curLvl][curIdx].toLowerCase().replace(/[.?!,]/g,"");
+        
+        if(u === c) {
+            nextQ();
+        } else {
+            document.getElementById('userInput').style.borderColor = 'var(--error)';
+            setTimeout(() => document.getElementById('userInput').style.borderColor = '#374151', 1000);
+        }
+    }
+
+    function showAnswer() {
+        document.getElementById('revealBox').style.display = 'block';
+        document.getElementById('correctText').innerText = db[curLvl][curIdx];
+    }
+
+    function nextQ() {
+        if(curIdx < 49) {
+            curIdx++;
+            update();
+        } else {
+            alert("Level Complete! ✨");
+        }
+    }
+
+    function update() {
+        document.getElementById('userInput').value = "";
+        document.getElementById('userInput').style.borderColor = '#374151';
+        document.getElementById('revealBox').style.display = 'none';
+        document.getElementById('qIdx').innerText = curIdx + 1;
+        document.getElementById('fill').style.width = ((curIdx+1)/50*100) + "%";
+    }
+
+    // Enter key to check
+    document.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter') check();
+    });
+
+    // Mobile voice load fix
+    window.speechSynthesis.onvoiceschanged = () => { synth.getVoices(); };
+</script>
+
+</body>
+</html>

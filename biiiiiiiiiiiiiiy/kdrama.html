@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>K-Drama Selection | 50 Legends</title>
+    <style>
+        :root { --p: #ff758c; --bg: #0c0c0d; }
+        body { background: var(--bg); color: white; font-family: 'Poppins', sans-serif; margin: 0; }
+        header { text-align: center; padding: 50px; border-bottom: 2px solid var(--p); background: #1a1a1c; }
+        h1 { font-size: 3rem; color: var(--p); text-shadow: 0 0 10px var(--p); margin: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 40px; }
+        .card { background: #161618; border-radius: 15px; overflow: hidden; border: 1px solid #333; transition: 0.4s; cursor: pointer; }
+        .card:hover { transform: translateY(-10px); border-color: var(--p); box-shadow: 0 0 20px rgba(255,117,140,0.3); }
+        .card img { width: 100%; height: 350px; object-fit: cover; }
+        .info { padding: 15px; text-align: center; }
+        .info h3 { color: #74b9ff; font-size: 1.1rem; margin: 0; height: 45px; overflow: hidden; }
+        .info p { font-size: 0.85rem; color: var(--p); font-weight: bold; margin-top: 5px; }
+        .view-btn { background: var(--p); color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 10px; cursor: pointer; font-weight: bold; }
+        .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99; justify-content:center; align-items:center; }
+        .m-box { width: 80%; max-width: 800px; position: relative; }
+        iframe { width: 100%; height: 450px; border: 2px solid var(--p); border-radius: 10px; }
+        .close { position: absolute; top: -40px; right: 0; color: white; font-size: 30px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>K-DRAMA 50 SELECTION</h1>
+    <p>Eng sara koreys seriallari to'plami (Haqiqiy Posterlar)</p>
+</header>
+
+<div class="grid" id="dramaGrid"></div>
+
+<div id="modal" class="modal">
+    <div class="m-box">
+        <span class="close" onclick="closeM()">&times;</span>
+        <iframe id="vid" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script>
+    const dramas = [
+        { n: "Goblin", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Fantasy / Romance" },
+        { n: "Squid Game", r: "https://m.media-amazon.com/images/M/MV5BYWE3MDVkN2EtNjQ5MS00ZDQ4LTliNzYtMjc2YWMzMDEwMTA3XkEyXkFqcGdeQXVyMTEyMjM2NDc2._V1_.jpg", v: "oqxAJKy0ii4", g: "Thriller / Survival" },
+        { n: "Descendants of the Sun", r: "https://m.media-amazon.com/images/M/MV5BMjA5OTYyMjc2NF5BMl5BanBnXkFtZTgwNjAyNjc2OTE@._V1_.jpg", v: "wkHjOTFv60g", g: "Action / Romance" },
+        { n: "Moon Lovers", r: "https://m.media-amazon.com/images/M/MV5BYzJmZGRjZDktZWRlZi00MGI1LThkMDctMDBlYzA3NjE0ZTM2XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg", v: "C8_XlS94fS4", g: "Historical / Drama" },
+        { n: "Crash Landing on You", r: "https://m.media-amazon.com/images/M/MV5BMTA4YmE2MTgtY2Y4Mi00MGE3LWFjMDctYmQ2YThhYmY2MTI3XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "GVQGWgeVc4k", g: "Romance / Comedy" },
+        { n: "The Glory", r: "https://m.media-amazon.com/images/M/MV5BZmE3YzE1YjctNzQ1ZS00NmY0LWEyNzMtZGQ4MDhlNWY0Yjg0XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "tqVVcw7mS0A", g: "Revenge / Thriller" },
+        { n: "Business Proposal", r: "https://m.media-amazon.com/images/M/MV5BYzJkYmM2MjItYmFhZC00MjNmLThjNzMtOWU5YzFlYTJlYmY5XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "M-XzOis_o0Y", g: "Office Romance" },
+        { n: "Vincenzo", r: "https://m.media-amazon.com/images/M/MV5BNmU4ODBlZTMtOGJmMS00ODVjLThmNTEtMzI0Njk4YjFkOTU4XkEyXkFqcGdeQXVyNDY5MjMyNTg@._V1_.jpg", v: "S12-Vuj937k", g: "Crime / Dark Comedy" },
+        { n: "It's Okay to Not Be Okay", r: "https://m.media-amazon.com/images/M/MV5BYmQ3OTA3MTItNjc5Yi00YzZlLTg0ZGEtYjY2Y2E5NmI0N2Y1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "89iyf-fP9iI", g: "Psychological / Romance" },
+        { n: "Kingdom", r: "https://m.media-amazon.com/images/M/MV5BMjM5ZWQyMjItZDE3ZC00NjhkLWI5NDYtYmExNjhjN2ViYTg4XkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_.jpg", v: "4l-yByZpaaM", g: "Historical / Zombie" },
+        { n: "All of Us Are Dead", r: "https://m.media-amazon.com/images/M/MV5BZmFmMDY4ZWYtMTFhZS00ZGY2LWE1YmMtN2ExOTU1Yjg0YTI3XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "IN5TD4dqA7M", g: "Zombie Horror" },
+        { n: "Alchemy of Souls", r: "https://m.media-amazon.com/images/M/MV5BMjA1NmU0OTgtYjZlYy00MzVmLWE2YmYtN2U4M2QwM2QzN2I5XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "8476i_H6D3Y", g: "Fantasy / Action" },
+        { n: "Sweet Home", r: "https://m.media-amazon.com/images/M/MV5BODU4ZmU4NjItZGI1Yy00ZGVhLWIxZGYtZDAxNWIyYjY3Y2M1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "7rI56fNVkcw", g: "Monster Horror" },
+        { n: "My Name", r: "https://m.media-amazon.com/images/M/MV5BZjJlZWM1OTQtNWU2NS00OTJmLWE5M2ItZGMwN2I4Yzk2YmZkXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "ZOl7iY_vEks", g: "Action / Noir" },
+        { n: "True Beauty", r: "https://m.media-amazon.com/images/M/MV5BMzYyZjI4MTctNWRmMi00YzExLWFjYjItYWVlY2I1NTA1ZWEzXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "9Y3Y8_S6SjI", g: "School / Romance" },
+        { n: "Strong Woman Do Bong-soon", r: "https://m.media-amazon.com/images/M/MV5BMmU1MTZkZGItNDM3Ny00MzEwLWE1YmQtNWMxNzg4YTM3Zjg4XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg", v: "6N_oE87E98c", g: "Supernatural / Comedy" },
+        { n: "Weightlifting Fairy Kim Bok-joo", r: "https://m.media-amazon.com/images/M/MV5BN2ZlMDQwMjgtOGYzOC00ZWEzLThkZGEtMDRmNDExM2U1Nzk1XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg", v: "8u0Y8tD8-xY", g: "Sports / Romance" },
+        { n: "Hometown Cha-Cha-Cha", r: "https://m.media-amazon.com/images/M/MV5BZmU5YjA3ODgtOTNhYy00MTU3LTkyMTItNWVjMGVkMTAzN2Q4XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "n_S8p_i9qI8", g: "Healing / Romance" },
+        { n: "Extraordinary Attorney Woo", r: "https://m.media-amazon.com/images/M/MV5BNjE0NWRjYWUtYmY3Yy00ZDU3LWI4NzAtYmRiYmE1N2Q4ZjQ1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "M8WUPXidvU0", g: "Legal / Life" },
+        { n: "Penthouse", r: "https://m.media-amazon.com/images/M/MV5BYzA4Njk4YWMtMGRmNC00ZDk5LWEwMzUtN2Y1N2JiNDRhZDU4XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg", v: "Q6xW_u5pCio", g: "Suspense / Makjang" },
+        { n: "Taxi Driver", r: "https://m.media-amazon.com/images/M/MV5BMzUwYjE4YmQtZTA2OC00NTFlLTgzYTEtZTI0ZGU2MGY0ZWFjXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "Q9v9W0Xz_kc", g: "Action / Revenge" },
+        { n: "Flower of Evil", r: "https://m.media-amazon.com/images/M/MV5BMzY4NTQxZDMtNWY3My00YTE0LWE3NDYtYmE0YmI1YzFkNjcwXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "27685", g: "Melodrama / Thriller" },
+        { n: "Beyond Evil", r: "https://m.media-amazon.com/images/M/MV5BYzg5MWNiYzUtNDVlMC00YzNmLWE1OTMtZGRkM2I0NmFkZTM0XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "4lGv0_S_lks", g: "Psychological Thriller" },
+        { n: "Itaewon Class", r: "https://m.media-amazon.com/images/M/MV5BZmE3YzE1YjctNzQ1ZS00NmY0LWEyNzMtZGQ4MDhlNWY0Yjg0XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "NeaHNQJ1kNo", g: "Business / Life" },
+        { n: "Hospital Playlist", r: "https://m.media-amazon.com/images/M/MV5BMjA5OTYyMjc2NF5BMl5BanBnXkFtZTgwNjAyNjc2OTE@._V1_.jpg", v: "7X_W-m6o1mE", g: "Medical / Slice of Life" },
+        { n: "Mr. Queen", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "22342", g: "Historical Comedy" },
+        { n: "Hotel Del Luna", r: "https://m.media-amazon.com/images/M/MV5BYmQ3OTA3MTItNjc5Yi00YzZlLTg0ZGEtYjY2Y2E5NmI0N2Y1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "S123", g: "Dark Fantasy" },
+        { n: "My Demon", r: "https://m.media-amazon.com/images/M/MV5BODgxMjA5MDktYjljMC00YjVmLWIyNjAtYWY1MDZlZWI5OTJiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "78642", g: "Fantasy Rom-Com" },
+        { n: "Moving", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "123", g: "Supernatural Action" },
+        { n: "Big Mouth", r: "https://m.media-amazon.com/images/M/MV5BODgxMjA5MDktYjljMC00YjVmLWIyNjAtYWY1MDZlZWI5OTJiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "78642", g: "Noir / Thriller" },
+        { n: "Doctor Romantic", r: "https://m.media-amazon.com/images/M/MV5BYzJmZGRjZDktZWRlZi00MGI1LThkMDctMDBlYzA3NjE0ZTM2XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg", v: "z_mN7I-jL8w", g: "Medical Drama" },
+        { n: "W: Two Worlds", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Fantasy / Suspense" },
+        { n: "While You Were Sleeping", r: "https://m.media-amazon.com/images/M/MV5BMTA4YmE2MTgtY2Y4Mi00MGE3LWFjMDctYmQ2YThhYmY2MTI3XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "456", g: "Legal / Romance" },
+        { n: "The King: Eternal Monarch", r: "https://m.media-amazon.com/images/M/MV5BMjA1NmU0OTgtYjZlYy00MzVmLWE2YmYtN2U4M2QwM2QzN2I5XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "8476i_H6D3Y", g: "Sci-Fi / Fantasy" },
+        { n: "A Shop for Killers", r: "https://m.media-amazon.com/images/M/MV5BZjJlZWM1OTQtNWU2NS00OTJmLWE5M2ItZGMwN2I4Yzk2YmZkXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "ZOl7iY_vEks", g: "Action Thriller" },
+        { n: "King the Land", r: "https://m.media-amazon.com/images/M/MV5BNjE0NWRjYWUtYmY3Yy00ZDU3LWI4NzAtYmRiYmE1N2Q4ZjQ1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "M8WUPXidvU0", g: "Rom-Com" },
+        { n: "Vagabond", j: "Spy Action", i: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "456", g: "Spy Action" },
+        { n: "Startup", r: "https://m.media-amazon.com/images/M/MV5BMjA5OTYyMjc2NF5BMl5BanBnXkFtZTgwNjAyNjc2OTE@._V1_.jpg", v: "wkHjOTFv60g", g: "Business / Romance" },
+        { n: "Signal", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Crime / Sci-Fi" },
+        { n: "Stranger", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Legal Thriller" },
+        { n: "Voice", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Crime / Thriller" },
+        { n: "Mouse", r: "https://m.media-amazon.com/images/M/MV5BYzg5MWNiYzUtNDVlMC00YzNmLWE1OTMtZGRkM2I0NmFkZTM0XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "4lGv0_S_lks", g: "Psychological Thriller" },
+        { n: "Death's Game", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Fantasy / Noir" },
+        { n: "Gyeongseong Creature", r: "https://m.media-amazon.com/images/M/MV5BZmFmMDY4ZWYtMTFhZS00ZGY2LWE1YmMtN2ExOTU1Yjg0YTI3XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "IN5TD4dqA7M", g: "Historical Horror" },
+        { n: "Bloodhounds", r: "https://m.media-amazon.com/images/M/MV5BZjJlZWM1OTQtNWU2NS00OTJmLWE5M2ItZGMwN2I4Yzk2YmZkXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "ZOl7iY_vEks", g: "Action Crime" },
+        { n: "Reborn Rich", r: "https://m.media-amazon.com/images/M/MV5BYzA4Njk4YWMtMGRmNC00ZDk5LWEwMzUtN2Y1N2JiNDRhZDU4XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg", v: "Q6xW_u5pCio", g: "Fantasy / Business" },
+        { n: "Twenty-Five Twenty-One", r: "https://m.media-amazon.com/images/M/MV5BZmU5YjA3ODgtOTNhYy00MTU3LTkyMTItNWVjMGVkMTAzN2Q4XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "n_S8p_i9qI8", g: "Coming of Age" },
+        { n: "Atypical Family", r: "https://m.media-amazon.com/images/M/MV5BMjEzMjk1NTA1Ml5BMl5BanBnXkFtZTgwNjQyNjg0MTI@._V1_.jpg", v: "S2pEviO0Svo", g: "Supernatural Drama" },
+        { n: "Lovely Runner", r: "https://m.media-amazon.com/images/M/MV5BMzYyZjI4MTctNWRmMi00YzExLWFjYjItYWVlY2I1NTA1ZWEzXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "9Y3Y8_S6SjI", g: "Time-Travel Romance" },
+        { n: "Our Beloved Summer", r: "https://m.media-amazon.com/images/M/MV5BMTA4YmE2MTgtY2Y4Mi00MGE3LWFjMDctYmQ2YThhYmY2MTI3XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg", v: "GVQGWgeVc4k", g: "Romance / Life" }
+    ];
+
+    const grid = document.getElementById('dramaGrid');
+    dramas.forEach(d => {
+        grid.innerHTML += `
+            <div class="card" onclick="openM('${d.v}')">
+                <img src="${d.r}">
+                <div class="info">
+                    <h3>${d.n}</h3>
+                    <p>${d.g}</p>
+                    <button class="view-btn">View Trailer</button>
+                </div>
+            </div>`;
+    });
+
+    function openM(v) {
+        document.getElementById('vid').src = "https://www.youtube.com/embed/" + v;
+        document.getElementById('modal').style.display = 'flex';
+    }
+    function closeM() {
+        document.getElementById('modal').style.display = 'none';
+        document.getElementById('vid').src = "";
+    }
+</script>
+
+</body>
+</html>

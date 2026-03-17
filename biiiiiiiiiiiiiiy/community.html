@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Dynasty | JapanGov 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-gold: #d4af37;
+            --deep-gold: #aa8a2e;
+            --imperial-white: #fdfdfd;
+            --night: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--night);
+            color: var(--imperial-white);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* HEADER & HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle, #222 0%, #000 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            background: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+            opacity: 0.3;
+            filter: grayscale(100%);
+            animation: zoomEffect 20s infinite alternate;
+        }
+
+        @keyframes zoomEffect {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .crest-top {
+            width: 150px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 15px var(--royal-gold));
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5vw;
+            letter-spacing: 15px;
+            color: var(--royal-gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #aaa;
+        }
+
+        /* FAMILY CARDS SECTION */
+        .dynasty-section {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, #000, #111);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--royal-gold);
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .royal-card {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: 0.5s ease;
+        }
+
+        .royal-card:hover {
+            border-color: var(--royal-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .royal-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1s ease;
+        }
+
+        .royal-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.6);
+        }
+
+        .card-info {
+            position: absolute;
+            bottom: -100px;
+            left: 0;
+            width: 100%;
+            padding: 40px 20px;
+            background: linear-gradient(transparent, #000 70%);
+            transition: 0.5s ease;
+            text-align: center;
+        }
+
+        .royal-card:hover .card-info {
+            bottom: 0;
+        }
+
+        .card-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--royal-gold);
+            margin-bottom: 10px;
+        }
+
+        /* INFO BOX */
+        .legacy-box {
+            max-width: 1000px;
+            margin: 100px auto;
+            padding: 60px;
+            background: #151515;
+            border-top: 4px solid var(--royal-gold);
+            text-align: center;
+        }
+
+        .legacy-box p {
+            font-size: 1.3rem;
+            color: #ccc;
+            line-height: 2;
+        }
+
+        /* ACTIONS */
+        .btn-portal {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 40px;
+            border: 2px solid var(--royal-gold);
+            color: var(--royal-gold);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            transition: 0.3s;
+            border-radius: 50px;
+        }
+
+        .btn-portal:hover {
+            background: var(--royal-gold);
+            color: black;
+            box-shadow: 0 0 30px var(--royal-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Imperial_Seal_of_Japan.svg" class="crest-top" alt="Crest">
+            <h1>The Dynasty</h1>
+            <p class="subtitle">Imperial Household of Japan</p>
+        </div>
+    </div>
+
+    <section class="dynasty-section">
+        <div class="section-header">
+            <h2>Primary Figures</h2>
+        </div>
+
+        <div class="card-container">
+            <div class="royal-card">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&q=80&w=800" alt="Naruhito">
+                <div class="card-info">
+                    <h3>Emperor Naruhito</h3>
+                    <p>The 126th Monarch of the oldest hereditary throne.</p>
+                </div>
+            </div>
+
+            <div class="royal-card">
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=800" alt="Masako">
+                <div class="card-info">
+                    <h3>Empress Masako</h3>
+                    <p>Symbol of modern grace and international diplomacy.</p>
+                </div>
+            </div>
+
+            <div class="royal-card">
+                <img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&q=80&w=800" alt="Aiko">
+                <div class="card-info">
+                    <h3>Princess Aiko</h3>
+                    <p>Daughter of the Majesty, representing the future generation.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="legacy-box">
+            <p>"The Emperor is the symbol of the State and of the unity of the People, deriving his position from the will of the people with whom resides sovereign power."</p>
+            <a href="index.html" class="btn-portal">Return to Portal</a>
+        </div>
+    </section>
+
+</body>
+</html>

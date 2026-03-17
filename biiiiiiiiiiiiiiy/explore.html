@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Archive | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --gold: #d4af37;
+            --red: #bc002d;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: white; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* Top Navigation */
+        nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: white; color: black; }
+
+        /* Header Section */
+        .gallery-header {
+            padding: 100px 5% 50px;
+            text-align: center;
+        }
+
+        .gallery-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            letter-spacing: 15px;
+            background: linear-gradient(to right, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* High-Density Masonry Grid */
+        .masonry-grid {
+            columns: 4;
+            column-gap: 15px;
+            padding: 0 5% 100px;
+        }
+
+        .item {
+            position: relative;
+            margin-bottom: 15px;
+            break-inside: avoid;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+
+        .item img {
+            width: 100%;
+            display: block;
+            filter: grayscale(30%);
+            transition: 0.5s;
+        }
+
+        .item:hover img { filter: grayscale(0%); }
+
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .item:hover .item-info { opacity: 1; }
+
+        @media (max-width: 1200px) { .masonry-grid { columns: 3; } }
+        @media (max-width: 800px) { .masonry-grid { columns: 2; } }
+        @media (max-width: 500px) { .masonry-grid { columns: 1; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-btn">Close Gallery</a>
+        <div style="font-family: 'Cinzel'; color: var(--gold);">JAPANGOV / COLLECTION</div>
+    </nav>
+
+    <header class="gallery-header">
+        <p style="color: var(--gold); letter-spacing: 5px; margin-bottom: 10px;">PREMIUM ARCHIVE</p>
+        <h1>EXPLORE</h1>
+    </header>
+
+    <div class="masonry-grid" id="mainGrid">
+        </div>
+
+    <script>
+        // Yuqori zichlik uchun rasmlar bazasi (Randomize qilingan)
+        const grid = document.getElementById('mainGrid');
+        const categories = ["Culture", "History", "Street", "Tradition", "Vibe"];
+        
+        // 40 ta rasm generatsiya qilish
+        for(let i = 1; i <= 40; i++) {
+            const randomHeight = Math.floor(Math.random() * (500 - 300 + 1)) + 300;
+            const randomCat = categories[Math.floor(Math.random() * categories.length)];
+            
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `
+                <img src="https://picsum.photos/400/${randomHeight}?random=${i}" alt="Japan">
+                <div class="item-info">
+                    <span style="color: var(--gold); font-size: 0.7rem; letter-spacing: 2px;">${randomCat}</span>
+                    <h3 style="font-size: 0.9rem; margin-top: 5px;">COLLECTION ITEM #${i}</h3>
+                </div>
+            `;
+            grid.appendChild(item);
+        }
+    </script>
+</body>
+</html>

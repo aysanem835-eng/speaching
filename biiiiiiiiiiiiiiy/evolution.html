@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Fashion Evolution | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cherry-blossom: #ffb7c5;
+            --kimono-silk: #f4e4c1;
+            --street-black: #121212;
+            --neon-purple: #9d50bb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #fff; font-family: 'Poppins', sans-serif; color: var(--street-black); }
+
+        /* Section Header */
+        .fashion-header {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .fashion-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-style: italic;
+        }
+
+        /* Evolution Timeline */
+        .timeline {
+            padding: 100px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .evolution-step {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 150px;
+            align-items: center;
+        }
+
+        .evolution-step:nth-child(even) { flex-direction: row-reverse; }
+
+        .image-box {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            box-shadow: 20px 20px 0px var(--kimono-silk);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .evolution-step:hover .image-box img { transform: scale(1.05); }
+
+        .text-box { flex: 1; }
+
+        .year {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--cherry-blossom);
+            font-weight: bold;
+        }
+
+        .era-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--street-black);
+            display: inline-block;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Floating Nav */
+        .btn-close {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 100;
+            background: #000;
+            color: #fff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-close">CLOSE</a>
+
+    <header class="fashion-header">
+        <p style="letter-spacing: 5px; text-transform: uppercase;">A Journey Through Threads</p>
+        <h1>Fashion Evolution</h1>
+    </header>
+
+    <div class="timeline">
+        <div class="evolution-step">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1542641728-6ca359b085f4?auto=format&fit=crop&q=80&w=800" alt="Kimono">
+            </div>
+            <div class="text-box">
+                <div class="year">1603 - 1867</div>
+                <h2 class="era-title">Edo Period: The Kimono</h2>
+                <p class="description">
+                    The golden age of traditional Japanese dress. The Kimono was not just clothing, but a canvas of art, social status, and seasons. Hand-painted silk and intricate patterns defined the aesthetics of the elite and the commoners alike.
+                </p>
+            </div>
+        </div>
+
+        <div class="evolution-step">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1549488344-cbb6c34ce097?auto=format&fit=crop&q=80&w=800" alt="Western Mix">
+            </div>
+            <div class="text-box">
+                <div class="year">1868 - 1912</div>
+                <h2 class="era-title">Meiji: Western Fusion</h2>
+                <p class="description">
+                    Japan opened its doors to the world. High-ranking officials and women began mixing traditional garments with Western hats, corsets, and military uniforms. A unique hybrid style was born.
+                </p>
+            </div>
+        </div>
+
+        <div class="evolution-step">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&q=80&w=800" alt="Harajuku">
+            </div>
+            <div class="text-box">
+                <div class="year">Present Day</div>
+                <h2 class="era-title">Harajuku: Street Rebels</h2>
+                <p class="description">
+                    The streets of Tokyo became the global capital of experimental fashion. From Lolita subculture to Cyberpunk and Techwear, Japanese fashion today is about breaking rules and personal expression.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <footer style="padding: 100px; text-align: center; background: var(--street-black); color: #fff;">
+        <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Style is Eternal</h2>
+        <p>© 2026 Japan Fashion Bureau</p>
+    </footer>
+
+</body>
+</html>

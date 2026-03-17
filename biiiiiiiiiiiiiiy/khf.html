@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo 8D Experience | JapanGov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff007b;
+            --neon-blue: #00f2ff;
+            --dark: #050505;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--dark); color: white; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+
+        /* Hero with 8D Audio Feel */
+        .hero-8d {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1536098565842-c458624002f2?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .hero-8d h1 {
+            font-size: 8vw;
+            font-family: 'Space Grotesk', sans-serif;
+            text-shadow: 0 0 20px var(--neon-blue);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.8; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* 3D Map Section */
+        .map-section {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 600px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid var(--neon-pink);
+            box-shadow: 0 0 40px rgba(255, 0, 123, 0.3);
+            margin-top: 40px;
+        }
+
+        /* 8D Visual Cards */
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 100px 5%;
+        }
+
+        .v-card {
+            background: #111;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid #222;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .v-card:hover {
+            border-color: var(--neon-blue);
+            transform: perspective(1000px) rotateX(10deg);
+        }
+
+        .v-card h3 {
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* GLITCH Effect for 8D text */
+        .glitch {
+            position: relative;
+            font-weight: 900;
+            color: var(--neon-pink);
+            letter-spacing: 5px;
+        }
+
+        /* Footer Action */
+        footer { padding: 50px; text-align: center; background: #000; }
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            padding: 15px 35px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 20px var(--neon-blue); }
+    </style>
+</head>
+<body>
+
+    <section class="hero-8d">
+        <p class="glitch">TOKYO IMMERSIVE</p>
+        <h1>Go Go Go</h1>
+        <p style="max-width: 600px; margin-top: 20px;">Use headphones for the ultimate 8D Tokyo street sound simulation.</p>
+    </section>
+
+    <section class="map-section">
+        <h2 style="font-size: 3rem; font-family: 'Space Grotesk';">Interactive 3D Map</h2>
+        <p>Explore the Shibuya Crossing and Shinjuku districts in full 3D detail.</p>
+        
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.74797546837!2d139.701635!3d35.6585805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b563b00318b%3A0x69176465452f360e!2sShibuya%20Crossing!5e1!3m2!1sen!2sjp!4v1700000000000!5m2!1sen!2sjp" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <div class="v-grid">
+        <div class="v-card">
+            <h3>8D Spatial Sound</h3>
+            <p>Experience the Tokyo subway and Akihabara arcade sounds moving around your head. Full 360-degree immersion.</p>
+        </div>
+        <div class="v-card">
+            <h3>4K Night Life</h3>
+            <p>Ultra-high definition visuals of Shinjuku's neon lights. Feeling the "Cyberpunk" reality of Japan.</p>
+        </div>
+        <div class="v-card">
+            <h3>VR Integration</h3>
+            <p>Connect your VR headset to walk through the Senso-ji Temple in a fully rendered digital environment.</p>
+        </div>
+    </div>
+
+    <footer>
+        <a href="index.html" class="back-btn">RETURN TO PORTAL</a>
+    </footer>
+
+</body>
+</html>

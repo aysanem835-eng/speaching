@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-AUDIO | NEURAL VOICE 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon: #00f2ff;
+            --neon-dim: rgba(0, 242, 255, 0.3);
+            --bg: #030308;
+        }
+
+        body {
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: linear-gradient(var(--neon-dim) 1px, transparent 1px), 
+                              linear-gradient(90deg, var(--neon-dim) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        header {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid var(--neon);
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 70%);
+        }
+
+        h1 {
+            font-family: 'Syncopate';
+            font-size: 5rem;
+            letter-spacing: 25px;
+            color: var(--neon);
+            text-shadow: 0 0 20px var(--neon);
+            margin: 0;
+        }
+
+        /* Voice Animation in Header */
+        .voice-viz {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 60px;
+            margin-top: 20px;
+        }
+
+        .v-bar {
+            width: 6px;
+            height: 10px;
+            background: var(--neon);
+            border-radius: 10px;
+            box-shadow: 0 0 15px var(--neon);
+        }
+
+        .v-bar.active {
+            animation: bounce 0.6s infinite ease-in-out alternate;
+        }
+
+        @keyframes bounce {
+            0% { height: 10px; transform: scaleY(1); }
+            100% { height: 60px; transform: scaleY(1.5); }
+        }
+
+        /* Music List */
+        .track-list {
+            padding: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .track-item {
+            border: 1px solid var(--neon-dim);
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.02);
+            transition: 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .track-item:hover {
+            border-color: var(--neon);
+            box-shadow: 0 0 30px var(--neon-dim);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .track-info h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .track-info p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Player Bar */
+        .player-station {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--neon);
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .play-btn {
+            background: var(--neon);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--neon);
+            margin-right: 30px;
+        }
+
+        .progress-box {
+            flex-grow: 1;
+        }
+
+        .rail {
+            width: 100%;
+            height: 2px;
+            background: #222;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .fill {
+            position: absolute;
+            height: 100%;
+            background: var(--neon);
+            box-shadow: 0 0 10px var(--neon);
+            width: 0%;
+        }
+
+        .now-text {
+            position: absolute;
+            top: -25px;
+            font-size: 0.7rem;
+            color: var(--neon);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="mainLogo">J-VOICE</h1>
+        <div class="voice-viz" id="headerViz">
+            <div class="v-bar"></div><div class="v-bar"></div>
+            <div class="v-bar"></div><div class="v-bar"></div>
+            <div class="v-bar"></div><div class="v-bar"></div>
+            <div class="v-bar"></div><div class="v-bar"></div>
+            <div class="v-bar"></div><div class="v-bar"></div>
+        </div>
+    </header>
+
+    <div class="track-list" id="trackList"></div>
+
+    <div class="player-station">
+        <button class="play-btn" id="playBtn" onclick="toggle()">▶</button>
+        <div class="progress-box">
+            <div class="now-text" id="statusText">NO SIGNAL...</div>
+            <div class="rail" onclick="seek(event)">
+                <div class="fill" id="progFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioEngine"></audio>
+
+    <script>
+        const songs = [
+            {t: "IDOL", a: "YOASOBI"}, {t: "BLING-BANG-BANG", a: "CREEPY NUTS"},
+            {t: "KURA KURA", a: "ADO"}, {t: "GURENGE", a: "LiSA"},
+            {t: "SPECIALZ", a: "KING GNU"}, {t: "KICK BACK", a: "KENSHI YONEZU"},
+            {t: "STAY WITH ME", a: "MIKI MATSUBARA"}, {t: "SILHOUETTE", a: "KANA-BOON"},
+            {t: "SUZUME", a: "RADWIMPS"}, {t: "BLUE BIRD", a: "IKIMONOGAKARI"},
+            {t: "UNRAVEL", a: "TK"}, {t: "KAIKAI KITAN", a: "EVE"},
+            {t: "LEMON", a: "KENSHI YONEZU"}, {t: "SPARKLE", a: "RADWIMPS"},
+            {t: "CRY BABY", a: "HIGE DAN"}, {t: "HOMURA", a: "LiSA"},
+            {t: "ZANKYO SANKA", a: "AIMER"}, {t: "SIGN", a: "FLOW"},
+            {t: "NEW GENESIS", a: "ADO"}, {t: "DADDY DADDY DO!", a: "SUZUKI"},
+            {t: "THE RUMBLING", a: "SiM"}, {t: "KAIBUTSU", a: "YOASOBI"},
+            {t: "ONLY MY RAILGUN", a: "fripSide"}, {t: "INFERNO", a: "MRS GREEN APPLE"},
+            {t: "BATTLECRY", a: "NUJABES"}, {t: "TANK!", a: "SEATBELTS"},
+            {t: "GUREN NO YUMIYA", a: "REVO"}, {t: "RED FRACTION", a: "MELL"},
+            {t: "SNOW HALATION", a: "μ's"}, {t: "PLASTIC LOVE", a: "MARIYA"}
+        ];
+
+        const list = document.getElementById('trackList');
+        const audio = document.getElementById('audioEngine');
+        const bars = document.querySelectorAll('.v-bar');
+
+        songs.forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'track-item';
+            div.onclick = () => play(s);
+            div.innerHTML = `<div class="track-info"><h3>${s.t}</h3><p>${s.a}</p></div><span>⚡</span>`;
+            list.appendChild(div);
+        });
+
+        function play(s) {
+            audio.src = `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${Math.floor(Math.random()*10)+1}.mp3`;
+            audio.play();
+            document.getElementById('statusText').innerText = `PLAYING: ${s.t} // ${s.a}`;
+            document.getElementById('playBtn').innerText = "⏸";
+            startViz();
+        }
+
+        function toggle() {
+            if(!audio.src) return;
+            if(audio.paused) { audio.play(); document.getElementById('playBtn').innerText = "⏸"; startViz(); }
+            else { audio.pause(); document.getElementById('playBtn').innerText = "▶"; stopViz(); }
+        }
+
+        function startViz() {
+            bars.forEach((b, i) => {
+                b.classList.add('active');
+                b.style.animationDelay = (i * 0.1) + "s";
+            });
+        }
+
+        function stopViz() {
+            bars.forEach(b => b.classList.remove('active'));
+        }
+
+        audio.ontimeupdate = () => {
+            document.getElementById('progFill').style.width = (audio.currentTime/audio.duration)*100 + "%";
+        };
+
+        function seek(e) {
+            const w = e.currentTarget.clientWidth;
+            audio.currentTime = (e.offsetX / w) * audio.duration;
+        }
+    </script>
+</body>
+</html>

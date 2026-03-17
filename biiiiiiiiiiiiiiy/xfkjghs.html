@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Tea | Zen Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;900&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --matcha-green: #4e6e10;
+            --zen-white: #f5f5f5;
+            --ink-black: #0c0c0c;
+        }
+
+        body {
+            background-color: var(--ink-black);
+            color: var(--zen-white);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Parallax Vibe */
+        header {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), var(--ink-black)), 
+                        url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--matcha-green);
+        }
+
+        h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 6rem;
+            margin: 0;
+            letter-spacing: 15px;
+            font-weight: 200;
+        }
+
+        .principles {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        .principle-box {
+            border: 1px solid rgba(78, 110, 16, 0.4);
+            padding: 20px 40px;
+            transition: 0.5s;
+            cursor: crosshair;
+            z-index: 1;
+        }
+
+        .principle-box:hover {
+            background: var(--matcha-green);
+            color: #000;
+            z-index: 10;
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 0 30px var(--matcha-green);
+        }
+
+        .principle-box h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        /* Tooltip Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2px;
+            background: #111;
+            margin-top: 50px;
+        }
+
+        .tool-card {
+            background: var(--ink-black);
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .tool-card:hover {
+            background: #151515;
+        }
+
+        .tool-card h2 {
+            font-size: 2.5rem;
+            color: var(--matcha-green);
+            margin-bottom: 20px;
+        }
+
+        .tool-card p {
+            line-height: 2;
+            color: #888;
+        }
+
+        .japanese-char {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            font-family: 'Noto Serif JP', serif;
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+            opacity: 0.5;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p style="text-transform: uppercase; letter-spacing: 8px; color: var(--matcha-green);">The Way of Tea</p>
+        <h1>茶道</h1>
+        <p style="font-size: 1.5rem; margin-top: 10px;">Harmony, Respect, Purity, Tranquility</p>
+        
+        <div class="principles">
+            <div class="principle-box"><h3>Wa</h3><p>Harmony</p></div>
+            <div class="principle-box"><h3>Kei</h3><p>Respect</p></div>
+            <div class="principle-box"><h3>Sei</h3><p>Purity</p></div>
+            <div class="principle-box"><h3>Jaku</h3><p>Tranquility</p></div>
+        </div>
+    </header>
+
+    <div class="tools-grid">
+        <div class="tool-card">
+            <div class="japanese-char">茶筌</div>
+            <h2>Chasen</h2>
+            <p>A bamboo whisk specifically crafted for tea. It is used to whisk the matcha powder into a smooth, frothy texture. Each whisk is carved from a single piece of bamboo.</p>
+        </div>
+
+        <div class="tool-card">
+            <div class="japanese-char">茶碗</div>
+            <h2>Chawan</h2>
+            <p>The tea bowl. Unlike Western cups, Chawan is held with both hands to feel the warmth and texture. Each bowl is unique, often celebrating "Wabi-Sabi" (imperfection).</p>
+        </div>
+
+        <div class="tool-card">
+            <div class="japanese-char">抹茶</div>
+            <h2>Matcha</h2>
+            <p>Stone-ground powdered green tea. It is high in antioxidants and provides a calm, focused energy. In the ceremony, it represents the essence of nature.</p>
+        </div>
+
+        <div class="tool-card">
+            <div class="japanese-char">釜</div>
+            <h2>Kama</h2>
+            <p>The iron pot used to heat the water. The sound of boiling water in the Kama is often compared to wind blowing through pine trees.</p>
+        </div>
+    </div>
+
+    <section style="padding: 100px 50px; text-align: center;">
+        <h2 style="font-family: 'Noto Serif JP', serif; font-size: 3rem; color: var(--matcha-green);">The Ritual</h2>
+        <p style="max-width: 800px; margin: 30px auto; line-height: 2.2; color: #bbb;">
+            The tea ceremony is not about drinking tea; it is about the **Moment**. Every movement—from the cleansing of the tea tools to the bowing of the guests—is performed with absolute mindfulness. It is a "once-in-a-lifetime" encounter (*Ichi-go Ichi-e*).
+        </p>
+    </section>
+
+    <footer>
+        &copy; 2026 Japan Mega Portal | Zen & Spirituality Section
+    </footer>
+
+</body>
+</html>
